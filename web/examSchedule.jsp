@@ -1,4 +1,4 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" language="java" %>
 <%@ page import="com.paperwise.model.User" %>
 <%@ page import="com.paperwise.model.ExamSchedule" %>
 <%@ page import="java.util.List" %>

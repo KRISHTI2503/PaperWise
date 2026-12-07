@@ -1,0 +1,2 @@
+<%-- Responsive JavaScript - Include before </body> in dashboard pages --%>
+<script src="${pageContext.request.contextPath}/js/sidebar-mobile.js"></script>

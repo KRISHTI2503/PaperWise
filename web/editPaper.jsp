@@ -1,4 +1,4 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" language="java" %>
 <%@ page import="com.paperwise.model.Paper" %>
 <%
     Paper paper      = (Paper) request.getAttribute("paper");

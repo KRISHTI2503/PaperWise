@@ -1,0 +1,2 @@
+<%-- Responsive CSS - Include in <head> of all pages --%>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/responsive.css">

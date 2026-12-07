@@ -1,4 +1,4 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" language="java" %>
 <%@ page import="com.paperwise.model.User" %>
 <%@ page import="com.paperwise.model.PaperRequest" %>
 <%@ page import="java.util.List" %>
@@ -655,7 +655,7 @@
                 <div class="search-wrap">
                     <i class="ti ti-search"></i>
                     <input type="text" id="searchInput" class="search-input"
-                           placeholder="Search by username or email�"
+                           placeholder="Search by username or email..."
                            oninput="filterStudents()">
                 </div>
             </div>
@@ -725,7 +725,7 @@
                                 <span class="num"><%= student.getUsefulMarksGiven() %></span>
                             </div>
                         <% } else { %>
-                            <span class="muted">�</span>
+                            <span class="muted">0</span>
                         <% } %>
                     </td>
                     <td>
@@ -735,7 +735,7 @@
                                 <span class="num"><%= student.getRequestsMade() %></span>
                             </div>
                         <% } else { %>
-                            <span class="muted">�</span>
+                            <span class="muted">0</span>
                         <% } %>
                     </td>
                 </tr>

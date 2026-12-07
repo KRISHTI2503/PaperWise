@@ -1,8 +1,8 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" language="java" %>
 <%@ page import="java.util.List" %>
 <%@ page import="java.util.Map" %>
 <%
-    // Auth guard � AnalyticsServlet already checks, but JSP guard as fallback
+    // Auth guard - AnalyticsServlet already checks, but JSP guard as fallback
     com.paperwise.model.User loggedInUser =
         (com.paperwise.model.User) session.getAttribute("loggedInUser");
     if (loggedInUser == null || !"admin".equalsIgnoreCase(loggedInUser.getRole())) {
