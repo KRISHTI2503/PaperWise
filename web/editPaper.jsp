@@ -15,48 +15,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Paper - PaperWise</title>
-        <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/tabler-icons/css/tabler-icons.min.css">
-<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/admin-theme.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/tabler-icons/css/tabler-icons.min.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/fontawesome/css/all.min.css">
     <script>
-        (function(){var t=localStorage.getItem('pw-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();
+        (function(){
+            var saved = localStorage.getItem('paperwise-theme');
+            if (!saved) {
+                saved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', saved);
+        })();
     </script>
     <script src="${pageContext.request.contextPath}/js/paperwise.js" defer></script>
+    <script src="${pageContext.request.contextPath}/resources/js/theme-toggle.js" defer></script>
     <style>
-        :root {
-            --bg-body: #0d1b2a;
-            --bg-card: #ffffff;
-            --text-primary: #1a202c;
-            --text-secondary: #718096;
-            --text-muted: #9ca3af;
-            --border-color: #e5e7eb;
-            --border-faint: #f7f8fa;
-            --input-bg: #f9fafb;
-            --input-focus-bg: #ffffff;
-            --btn-cancel-bg: #f3f4f6;
-            --btn-cancel-hover: #e5e7eb;
-            --bg-sidebar: #0f2744;
-            --text-white: #ffffff;
-            --chip-bg: #dbeafe;
-            --chip-text: #1e40af;
-        }
-        :root[data-theme="dark"] {
-            --bg-body: #080f1a;
-            --bg-card: #152238;
-            --text-primary: #f3f4f6;
-            --text-secondary: #94a3b8;
-            --text-muted: #64748b;
-            --border-color: #1e293b;
-            --border-faint: #1e293b;
-            --input-bg: #1e293b;
-            --input-focus-bg: #0f172a;
-            --btn-cancel-bg: #1e293b;
-            --btn-cancel-hover: #334155;
-            --bg-sidebar: #0b1120;
-            --text-white: #ffffff;
-            --chip-bg: #1e293b;
-            --chip-text: #38bdf8;
-        }
-
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
