@@ -13,51 +13,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Upload Paper - PaperWise</title>
-        <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/tabler-icons/css/tabler-icons.min.css">
-<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/admin-theme.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/tabler-icons/css/tabler-icons.min.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/ui-consistency.css">
     <script>
-        (function(){var t=localStorage.getItem('pw-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();
+        (function(){
+            var saved = localStorage.getItem('paperwise-theme');
+            if (!saved) {
+                saved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', saved);
+        })();
     </script>
     <script src="${pageContext.request.contextPath}/js/paperwise.js" defer></script>
+    <script src="${pageContext.request.contextPath}/resources/js/theme-toggle.js" defer></script>
     <style>
-        :root {
-            --bg-body: #f8fafc;
-            --bg-card: #ffffff;
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
-            --text-muted: #94a3b8;
-            --border-color: #e2e8f0;
-            --border-faint: #f1f5f9;
-            --input-bg: #ffffff;
-            --input-focus-bg: #ffffff;
-            --btn-cancel-bg: #f1f5f9;
-            --btn-cancel-hover: #e2e8f0;
-            --bg-sidebar: #0f2744;
-            --text-white: #ffffff;
-            --drop-zone-bg: #f8fafc;
-            --drop-zone-hover: #eff6ff;
-            --drop-zone-border: #cbd5e1;
-        }
-        [data-theme="dark"] {
-            --bg-body: #0b1329;
-            --bg-card: #152238;
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --text-muted: #64748b;
-            --border-color: #223554;
-            --border-faint: #1b2a47;
-            --input-bg: #131f33;
-            --input-focus-bg: #0f1a30;
-            --btn-cancel-bg: #1c2e4a;
-            --btn-cancel-hover: #223554;
-            --bg-sidebar: #080e1c;
-            --text-white: #ffffff;
-            --drop-zone-bg: #131f33;
-            --drop-zone-hover: #1b2a47;
-            --drop-zone-border: #223554;
-        }
-
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             min-height: 100vh;
@@ -89,9 +60,9 @@
         }
 
         .error-message {
-            background: #fee2e2;
-            border-left: 4px solid #ef4444;
-            color: #b91c1c;
+            background: var(--danger-bg);
+            border-left: 4px solid var(--danger);
+            color: var(--danger-text);
             padding: 12px 16px;
             border-radius: 8px;
             margin-bottom: 24px;
@@ -111,7 +82,7 @@
         .logo-box {
             width: 40px;
             height: 40px;
-            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            background: var(--primary-gradient);
             border-radius: 10px;
             display: flex;
             align-items: center;
@@ -121,15 +92,14 @@
         }
         .card-title { font-size:22px; font-weight:700; color:var(--text-primary); letter-spacing: -0.3px; }
         .card-sub   { font-size:13.5px; color:var(--text-secondary); margin-bottom:1.3rem; }
-        .info-bar   { background:#eef6ff; border-left:3px solid #3b82f6; border-radius:0 8px 8px 0; padding:9px 13px; font-size:12.5px; color:#1d4ed8; display:flex; align-items:flex-start; gap:8px; margin-bottom:1.5rem; line-height:1.5; }
-        [data-theme="dark"] .info-bar { background: #1a2a47; border-left-color: #3b82f6; color: #a5b4fc; }
+        .info-bar   { background: var(--info-bg); border-left:3px solid var(--primary); border-radius:0 8px 8px 0; padding:9px 13px; font-size:12.5px; color: var(--info-text); display:flex; align-items:flex-start; gap:8px; margin-bottom:1.5rem; line-height:1.5; }
         .info-bar i { font-size:16px; flex-shrink:0; margin-top:1px; }
 
         .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem 1.2rem; }
         .fg        { display:flex; flex-direction:column; gap:5px; margin-bottom: 1.2rem; }
         .fg.full   { grid-column:1/-1; }
         label      { font-size:12.5px; font-weight:600; color:var(--text-primary); display:flex; align-items:center; gap:5px; }
-        .req       { color:#ef4444; }
+        .req       { color: var(--danger); }
         .opt-badge { font-size:11px; color:var(--text-muted); font-weight:400; background:var(--border-color); border-radius:4px; padding:1px 6px; }
         .iw        { position:relative; display:flex; align-items:center; }
         .iw .fi    { position:absolute; left:11px; font-size:16px; color:var(--text-muted); pointer-events:none; z-index:1; }
@@ -141,32 +111,27 @@
         .hint { font-size:11px; color:var(--text-muted); margin-top:2px; }
 
         .drop-zone { border:2px dashed var(--drop-zone-border); border-radius:12px; padding:2rem 1rem; text-align:center; cursor:pointer; transition:all .2s; background:var(--drop-zone-bg); position:relative; }
-        .drop-zone:hover, .drop-zone.over { border-color:#3b82f6; background:var(--drop-zone-hover); }
+        .drop-zone:hover, .drop-zone.over { border-color: var(--primary); background:var(--drop-zone-hover); }
         .drop-zone input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; padding:0; border:none; background:transparent; box-shadow:none; border-radius:0; }
-        .drop-icon { width:52px; height:52px; border-radius:12px; background:#e0e7ff; display:flex; align-items:center; justify-content:center; margin:0 auto .8rem; transition:background .2s; }
-        [data-theme="dark"] .drop-icon { background: #1c2e4a; }
-        .drop-icon i { font-size:26px; color:#3b82f6; }
-        .drop-zone:hover .drop-icon, .drop-zone.over .drop-icon { background:#bfdbfe; }
-        [data-theme="dark"] .drop-zone:hover .drop-icon, [data-theme="dark"] .drop-zone.over .drop-icon { background:#223554; }
+        .drop-icon { width:52px; height:52px; border-radius:12px; background: var(--badge-indigo-bg); display:flex; align-items:center; justify-content:center; margin:0 auto .8rem; transition:background .2s; }
+        .drop-icon i { font-size:26px; color: var(--primary); }
+        .drop-zone:hover .drop-icon, .drop-zone.over .drop-icon { background: var(--badge-blue-bg); }
         .drop-title { font-size:14px; font-weight:600; color:var(--text-primary); }
         .drop-sub   { font-size:12px; color:var(--text-muted); margin-top:3px; }
         .drop-types { display:flex; flex-wrap:wrap; justify-content:center; gap:5px; margin-top:.9rem; }
         .type-pill  { background:var(--btn-cancel-bg); color:var(--text-secondary); font-size:11px; font-weight:500; border-radius:5px; padding:2px 8px; border:1px solid var(--border-color); }
-        .file-selected { display:none; align-items:center; gap:12px; background:#f0fdf4; border:1.5px solid #16a34a; border-radius:10px; padding:10px 14px; margin-top:.8rem; }
-        [data-theme="dark"] .file-selected { background:#132d21; border-color:#16a34a; }
+        .file-selected { display:none; align-items:center; gap:12px; background: var(--success-bg-dark); border:1.5px solid var(--success); border-radius:10px; padding:10px 14px; margin-top:.8rem; }
         .file-selected.show { display:flex; }
-        .file-icon-box { width:36px; height:36px; border-radius:8px; background:#dcfce7; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-        [data-theme="dark"] .file-icon-box { background:#163522; }
-        .file-icon-box i { font-size:20px; color:#16a34a; }
-        .file-name { font-size:13px; font-weight:600; color:#15803d; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-        [data-theme="dark"] .file-name { color:#4ade80; }
-        .file-size-txt { font-size:11px; color:#86efac; }
-        .file-remove { background:none; border:none; color:#dc2626; cursor:pointer; font-size:18px; display:flex; align-items:center; }
+        .file-icon-box { width:36px; height:36px; border-radius:8px; background: var(--success-bg); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+        .file-icon-box i { font-size:20px; color: var(--success); }
+        .file-name { font-size:13px; font-weight:600; color: var(--success-text-dark); flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .file-size-txt { font-size:11px; color: var(--success-text); }
+        .file-remove { background:none; border:none; color: var(--danger); cursor:pointer; font-size:18px; display:flex; align-items:center; }
 
         hr.pw-divider { border:none; border-top:1px solid var(--border-color); margin:1.3rem 0; }
         .actions    { display:flex; gap:10px; margin-top:0; }
-        .btn-upload { flex:1; background:linear-gradient(135deg, #3b82f6, #1d4ed8); color:var(--text-white); border:none; border-radius:10px; padding:11px; font-size:14px; font-weight:600; font-family:inherit; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:7px; transition:background .18s,transform .12s; }
-        .btn-upload:hover  { background:linear-gradient(135deg, #2563eb, #1e40af); }
+        .btn-upload { flex:1; background: var(--primary-gradient); color:var(--text-white); border:none; border-radius:10px; padding:11px; font-size:14px; font-weight:600; font-family:inherit; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:7px; transition:background .18s,transform .12s; }
+        .btn-upload:hover  { background: var(--primary-gradient-hover); }
         .btn-upload:active { transform:scale(.98); }
         .btn-upload i { font-size:17px; }
         .btn-cancel { background:var(--btn-cancel-bg); color:var(--text-primary); border:1.5px solid var(--border-color); border-radius:10px; padding:11px 20px; font-size:13.5px; font-weight:500; font-family:inherit; cursor:pointer; display:flex; align-items:center; gap:6px; transition:background .18s; text-decoration:none; }
@@ -191,7 +156,7 @@
 }
 
 .pw-toast {
-  background: #0f2744;
+  background: var(--bg-sidebar);
   color: #fff;
   border-radius: 12px;
   padding: 12px 18px;
