@@ -27,25 +27,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Exam Schedule - PaperWise</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/paperwise.css">
-    <script>(function(){var t=localStorage.getItem('pw-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
-    <script src="${pageContext.request.contextPath}/js/paperwise.js" defer></script>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/admin-theme.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/tabler-icons/css/tabler-icons.min.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/fontawesome/css/all.min.css">
+    <script>
+        (function(){
+            var saved = localStorage.getItem('paperwise-theme');
+            if (!saved) {
+                saved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', saved);
+        })();
+    </script>
+    <script src="${pageContext.request.contextPath}/js/paperwise.js" defer></script>
+    <script src="${pageContext.request.contextPath}/resources/js/theme-toggle.js" defer></script>
     <style>
-        :root {
-            --bg-body:#f8fafc; --bg-card:#ffffff; --bg-sidebar:#0f2744;
-            --text-primary:#0f2744; --text-secondary:#475569; --text-muted:#64748b;
-            --border-color:#e2e8f0; --border-faint:#f1f5f9;
-            --btn-bg:#f1f5f9; --input-bg:#ffffff; --input-border:#cbd5e1;
-            --input-focus-bg:#ffffff; --topbar-bg:#ffffff; --bell-dot-border:#ffffff;
-        }
-        :root[data-theme="dark"] {
-            --bg-body:#0f172a; --bg-card:#1e293b; --bg-sidebar:#0a1628;
-            --text-primary:#f1f5f9; --text-secondary:#94a3b8; --text-muted:#64748b;
-            --border-color:#334155; --border-faint:#1e293b;
-            --btn-bg:#1e293b; --input-bg:#1e293b; --input-border:#475569;
-            --input-focus-bg:#0f172a; --topbar-bg:#111827; --bell-dot-border:#1e293b;
-        }
         *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
         body { font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
                background:var(--bg-body); color:var(--text-primary);
@@ -73,7 +69,7 @@
         .nav-item i { font-size:14px; margin:0; width:16px; text-align:center; flex-shrink:0; }
         .nav-item:hover  { background:rgba(255,255,255,.06); color:rgba(255,255,255,.85); }
         .nav-item.active { background:rgba(255,255,255,.13); color:#fff; font-weight:500; }
-        .nav-badge { margin-left:auto; background:#e53e3e; color:#fff; font-size:10px;
+        .nav-badge { margin-left:auto; background: var(--danger); color:#fff; font-size:10px;
                      border-radius:10px; padding:1px 6px; font-weight:600; }
         .sidebar-bottom { margin-top:auto; border-top:1px solid rgba(255,255,255,.08); padding:12px 8px; }
         .user-row { display:flex; align-items:center; gap:9px; padding:6px 10px 10px; }
