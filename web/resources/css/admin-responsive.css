@@ -1,0 +1,718 @@
+/*
+ * PaperWise Admin Panel - Responsive Design
+ * Breakpoints: 1280px (desktop), 1024px (laptop), 768px (tablet), 375px (mobile)
+ * Features: Hamburger sidebar, mobile table cards, touch-friendly targets
+ */
+
+/* ═══════════════════════════════════════════════════════
+   DESKTOP & LAPTOP (1024px - 1280px+)
+   - Default layout works well
+   - Minor adjustments for smaller laptops
+═══════════════════════════════════════════════════════ */
+
+@media (max-width: 1280px) {
+    /* Slightly reduce padding on larger screens */
+    .content {
+        padding: 1.4rem 1.6rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    /* 2-column stat grid on laptops */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    /* Reduce content padding */
+    .content {
+        padding: 1.2rem 1.4rem;
+    }
+
+    /* Adjust section card padding */
+    .section-card {
+        margin-bottom: 16px;
+    }
+
+    .section-header {
+        padding: 1rem 1.2rem;
+    }
+
+    /* Make stat cards slightly more compact */
+    .stat-card {
+        padding: 1rem 1.2rem;
+    }
+
+    .stat-body .stat-num {
+        font-size: 24px;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════
+   TABLET & MOBILE (<900px)
+   - Hamburger sidebar (slides in/out)
+   - Hidden sidebar by default
+   - Touch-friendly navigation
+═══════════════════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+    /* ── SIDEBAR: Convert to hamburger menu ── */
+    .sidebar {
+        position: fixed;
+        left: -220px;
+        top: 0;
+        bottom: 0;
+        z-index: 9999;
+        box-shadow: 4px 0 15px rgba(0, 0, 0, 0.25);
+        transition: left 0.3s ease;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    /* Overlay backdrop when sidebar is open */
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        z-index: 9998;
+    }
+
+    body.sidebar-open::before {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* Main content takes full width */
+    .main {
+        margin-left: 0;
+    }
+
+    /* ── TOPBAR: Add hamburger menu button ── */
+    .topbar {
+        padding: 0 16px;
+    }
+
+    .menu-toggle {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        background: none;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        color: var(--text-primary);
+        padding: 4px;
+        margin-right: 8px;
+        transition: opacity 0.2s;
+    }
+
+    .menu-toggle:hover {
+        opacity: 0.7;
+    }
+
+    .menu-toggle:active {
+        opacity: 0.5;
+    }
+
+    /* Adjust topbar title */
+    .topbar-title {
+        font-size: 16px;
+    }
+
+    /* ── CONTENT ── */
+    .content {
+        padding: 1rem 1rem;
+    }
+
+    /* ── STAT CARDS: 1 column on tablet ── */
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    /* ── BOTTOM GRID: Stack columns ── */
+    .bottom-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* ── SECTION CARDS ── */
+    .section-card {
+        margin-bottom: 14px;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 0.9rem 1rem;
+    }
+
+    .section-header-left {
+        width: 100%;
+    }
+
+    .btn-upload {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* ── TABLES: Horizontal scroll with wrapper ── */
+    .data-table-container {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .data-table {
+        min-width: 800px; /* Force horizontal scroll on small screens */
+    }
+
+    /* ── SEARCH & FILTERS: Stack vertically ── */
+    .search-filters {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .search-wrap,
+    .year-select,
+    .clear-filters-btn {
+        width: 100%;
+    }
+
+    /* ── FORM GRIDS ── */
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fg.full {
+        grid-column: 1;
+    }
+
+    /* ── CARDS: Adjust padding ── */
+    .pw-card {
+        padding: 1.8rem 1.5rem;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════
+   TABLET PORTRAIT (600px - 768px)
+   - Smaller text
+   - More compact spacing
+═══════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+    /* ── TYPOGRAPHY ── */
+    .topbar-title {
+        font-size: 15px;
+    }
+
+    .section-title {
+        font-size: 13.5px;
+    }
+
+    .stat-body .stat-num {
+        font-size: 22px;
+    }
+
+    .stat-body .stat-label {
+        font-size: 11.5px;
+    }
+
+    /* ── SPACING ── */
+    .content {
+        padding: 0.9rem 0.9rem;
+    }
+
+    .section-header {
+        padding: 0.8rem 0.9rem;
+    }
+
+    .stat-card {
+        padding: 0.9rem 1rem;
+        gap: 10px;
+    }
+
+    .stat-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .stat-icon i {
+        font-size: 14px;
+    }
+
+    /* ── BUTTONS: Larger touch targets ── */
+    .act-btn {
+        padding: 7px 12px;
+        font-size: 11.5px;
+        min-height: 32px;
+    }
+
+    .btn-upload {
+        padding: 10px 14px;
+        font-size: 13px;
+        min-height: 40px;
+    }
+
+    /* ── NOTIFICATIONS ── */
+    .notif-dropdown {
+        width: 100%;
+        right: 0;
+        left: 0;
+        border-radius: 0;
+        top: calc(100% + 1px);
+        max-height: 60vh;
+    }
+
+    /* ── DATE CHIP ── */
+    .date-chip {
+        display: none; /* Hide on smaller screens to save space */
+    }
+}
+
+/* ═══════════════════════════════════════════════════════
+   MOBILE (<600px)
+   - Convert tables to cards
+   - Stack all elements
+   - Maximum touch-friendly sizing
+═══════════════════════════════════════════════════════ */
+
+@media (max-width: 600px) {
+    /* ── TYPOGRAPHY ── */
+    body {
+        font-size: 14px;
+    }
+
+    .topbar-title {
+        font-size: 14px;
+    }
+
+    .section-title {
+        font-size: 13px;
+    }
+
+    /* ── SPACING ── */
+    .content {
+        padding: 0.8rem 0.8rem;
+    }
+
+    .topbar {
+        height: 52px;
+        padding: 0 12px;
+    }
+
+    /* ── STAT CARDS: More compact ── */
+    .stat-card {
+        padding: 0.8rem 0.9rem;
+        gap: 10px;
+    }
+
+    .stat-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .stat-icon i {
+        font-size: 13px;
+    }
+
+    .stat-body .stat-num {
+        font-size: 20px;
+    }
+
+    .stat-body .stat-label {
+        font-size: 11px;
+    }
+
+    /* ── SECTION CARDS ── */
+    .section-card {
+        border-radius: 12px;
+        margin-bottom: 12px;
+    }
+
+    .section-header {
+        padding: 0.75rem 0.85rem;
+    }
+
+    /* ── TABLES: Convert to mobile cards ── */
+    .data-table-container {
+        overflow-x: visible;
+    }
+
+    .data-table {
+        display: block;
+        min-width: 0;
+    }
+
+    .data-table thead {
+        display: none; /* Hide table headers on mobile */
+    }
+
+    .data-table tbody {
+        display: block;
+    }
+
+    .data-table tr {
+        display: block;
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        margin-bottom: 12px;
+        padding: 12px;
+        transition: background 0.2s, border-color 0.2s;
+    }
+
+    .data-table tr:hover {
+        background: var(--table-hover-bg);
+        border-color: var(--border-color);
+    }
+
+    .data-table td {
+        display: block;
+        padding: 6px 0;
+        border: none;
+        text-align: left;
+    }
+
+    .data-table td::before {
+        content: attr(data-label);
+        display: inline-block;
+        font-weight: 600;
+        font-size: 11px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 4px;
+        width: 100%;
+    }
+
+    .data-table td.td-subject {
+        font-size: 14px;
+        font-weight: 600;
+        padding-top: 0;
+    }
+
+    .data-table td.td-subject::before {
+        display: none; /* Don't show label for subject (it's the title) */
+    }
+
+    /* Action buttons in mobile cards */
+    .action-btns {
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+    }
+
+    .act-btn {
+        flex: 1;
+        min-width: calc(50% - 3px);
+        justify-content: center;
+        padding: 8px 10px;
+        font-size: 11px;
+        min-height: 36px;
+    }
+
+    /* ── REQUEST ROWS: Convert to cards ── */
+    .req-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 10px 12px;
+    }
+
+    .req-left {
+        width: 100%;
+    }
+
+    .req-left .req-subject {
+        font-size: 13px;
+    }
+
+    .req-left .req-meta {
+        font-size: 10.5px;
+    }
+
+    /* ── DIFFICULTY ROWS: More compact ── */
+    .diff-row {
+        padding: 8px 12px;
+    }
+
+    .diff-row-header {
+        font-size: 11.5px;
+    }
+
+    /* ── BUTTONS: Full width and larger ── */
+    .btn-upload {
+        width: 100%;
+        padding: 11px 16px;
+        font-size: 13px;
+        min-height: 44px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .actions .btn-upload,
+    .actions .btn-cancel {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    /* ── BADGES & PILLS: Slightly larger for readability ── */
+    .code-pill,
+    .year-pill,
+    .diff-badge,
+    .status-pill,
+    .exam-pill {
+        font-size: 10.5px;
+        padding: 3px 8px;
+    }
+
+    .count-pill {
+        font-size: 10px;
+        padding: 2px 7px;
+    }
+
+    /* ── COMMENTS SECTION ── */
+    .notif-item,
+    .comment-item {
+        padding: 8px 12px;
+        gap: 8px;
+    }
+
+    .avatar,
+    .notif-icon {
+        width: 28px;
+        height: 28px;
+    }
+
+    /* ── CARDS (upload, edit forms) ── */
+    .pw-card {
+        padding: 1.4rem 1.2rem;
+        border-radius: 16px;
+    }
+
+    .card-title {
+        font-size: 20px;
+    }
+
+    .card-sub {
+        font-size: 13px;
+    }
+
+    /* ── DROP ZONE ── */
+    .drop-zone {
+        padding: 1.2rem 1rem;
+    }
+
+    .drop-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .drop-icon i {
+        font-size: 24px;
+    }
+
+    .drop-title {
+        font-size: 13px;
+    }
+
+    .drop-sub {
+        font-size: 11px;
+    }
+
+    /* ── EMPTY STATES ── */
+    .empty-state {
+        padding: 32px 16px;
+    }
+
+    .empty-state i {
+        font-size: 32px;
+    }
+
+    .empty-state p {
+        font-size: 12px;
+    }
+
+    /* ── TOAST NOTIFICATIONS ── */
+    .pw-toast-container {
+        bottom: 16px;
+        right: 16px;
+        left: 16px;
+    }
+
+    .pw-toast {
+        min-width: 0;
+        max-width: 100%;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════
+   EXTRA SMALL MOBILE (< 375px)
+   - Further optimizations for very small screens
+═══════════════════════════════════════════════════════ */
+
+@media (max-width: 375px) {
+    /* ── TOPBAR ── */
+    .topbar {
+        height: 48px;
+        padding: 0 10px;
+    }
+
+    .topbar-title {
+        font-size: 13px;
+    }
+
+    .menu-toggle {
+        font-size: 18px;
+        margin-right: 6px;
+    }
+
+    /* ── CONTENT ── */
+    .content {
+        padding: 0.7rem 0.7rem;
+    }
+
+    /* ── STAT CARDS ── */
+    .stat-card {
+        padding: 0.7rem 0.8rem;
+    }
+
+    .stat-body .stat-num {
+        font-size: 18px;
+    }
+
+    .stat-body .stat-label {
+        font-size: 10.5px;
+    }
+
+    /* ── SECTION HEADERS ── */
+    .section-header {
+        padding: 0.7rem 0.8rem;
+    }
+
+    .section-title {
+        font-size: 12.5px;
+    }
+
+    /* ── CARDS ── */
+    .pw-card {
+        padding: 1.2rem 1rem;
+    }
+
+    .data-table tr {
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+    /* ── BUTTONS ── */
+    .btn-upload,
+    .actions .btn-upload,
+    .actions .btn-cancel {
+        font-size: 12px;
+        padding: 10px 14px;
+        min-height: 42px;
+    }
+
+    .act-btn {
+        font-size: 10.5px;
+        padding: 7px 8px;
+        min-height: 34px;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════
+   TOUCH DEVICE ENHANCEMENTS
+   - Larger tap targets
+   - Better touch feedback
+═══════════════════════════════════════════════════════ */
+
+@media (hover: none) and (pointer: coarse) {
+    /* Touch devices: Ensure minimum 40px touch targets */
+    .nav-item,
+    .act-btn,
+    .btn-upload,
+    .notif-item,
+    button,
+    a {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    /* Better touch feedback */
+    .nav-item:active,
+    .act-btn:active,
+    .btn-upload:active,
+    button:active {
+        opacity: 0.7;
+        transform: scale(0.98);
+    }
+
+    /* Disable hover effects on touch */
+    .nav-item:hover,
+    .act-btn:hover,
+    .data-table tr:hover {
+        opacity: 1;
+        background: initial;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════
+   PRINT STYLES
+   - Clean print layout
+   - Hide unnecessary elements
+═══════════════════════════════════════════════════════ */
+
+@media print {
+    /* Hide interactive elements */
+    .sidebar,
+    .topbar,
+    .menu-toggle,
+    .btn-upload,
+    .act-btn,
+    .pw-dark-toggle,
+    .bell-btn,
+    .pw-toast-container {
+        display: none !important;
+    }
+
+    /* Reset layout for print */
+    .main {
+        margin-left: 0;
+    }
+
+    .content {
+        padding: 0;
+    }
+
+    /* Ensure tables print properly */
+    .data-table {
+        min-width: 0;
+        page-break-inside: avoid;
+    }
+
+    /* Use light theme colors for print */
+    body {
+        background: white;
+        color: black;
+    }
+
+    .section-card,
+    .stat-card {
+        border: 1px solid #ddd;
+        page-break-inside: avoid;
+    }
+}

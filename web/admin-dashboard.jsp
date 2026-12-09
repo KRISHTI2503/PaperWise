@@ -50,6 +50,7 @@
     <title>Admin Dashboard - PaperWise</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/paperwise.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/admin-theme.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/admin-responsive.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/tabler-icons/css/tabler-icons.min.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/fontawesome/css/all.min.css">
     <script>
@@ -796,32 +797,32 @@
                     else if ("Hard".equalsIgnoreCase(diffLabel))   diffCls = "diff-hard";
                 %>
                     <tr>
-                        <td class="td-subject">
+                        <td class="td-subject" data-label="Subject">
                             <%= paper.getSubjectName() %>
                             <% if (paper.getDescription() != null && !paper.getDescription().isEmpty()) { %>
                                 <div style="font-size:11px;color:var(--text-muted);margin-top:3px;font-style:italic"><%= paper.getDescription() %></div>
                             <% } %>
                         </td>
-                        <td><span class="code-pill"><%= paper.getSubjectCode() %></span></td>
-                        <td><span class="year-pill"><%= paper.getYear() %></span></td>
-                        <td><%= paper.getChapter() != null ? paper.getChapter() : "-" %></td>
-                        <td>
+                        <td data-label="Code"><span class="code-pill"><%= paper.getSubjectCode() %></span></td>
+                        <td data-label="Year"><span class="year-pill"><%= paper.getYear() %></span></td>
+                        <td data-label="Chapter"><%= paper.getChapter() != null ? paper.getChapter() : "-" %></td>
+                        <td data-label="Exam Type">
                             <% if (paper.getExamType() != null && !paper.getExamType().isEmpty()) { %>
                                 <span class="count-pill indigo" style="display:inline-block;white-space:nowrap"><%= paper.getExamType() %></span>
                             <% } else { %>
                                 <span style="color:var(--text-muted);font-size:12px">—</span>
                             <% } %>
                         </td>
-                        <td><%= paper.getUploaderUsername() != null ? paper.getUploaderUsername() : "Unknown" %></td>
-                        <td style="color:var(--text-muted);font-size:12px;white-space:nowrap">
+                        <td data-label="Uploaded By"><%= paper.getUploaderUsername() != null ? paper.getUploaderUsername() : "Unknown" %></td>
+                        <td data-label="Uploaded On" style="color:var(--text-muted);font-size:12px;white-space:nowrap">
                             <% if (paper.getCreatedAt() != null) { %>
                                 <%= paper.getCreatedAt().format(java.time.format.DateTimeFormatter.ofPattern("MMM dd, yyyy")) %>
                             <% } else { %>
                                 <span style="color:var(--text-muted);font-style:italic">—</span>
                             <% } %>
                         </td>
-                        <td><span class="diff-badge <%= diffCls %>"><%= diffLabel %></span></td>
-                        <td>
+                        <td data-label="Difficulty"><span class="diff-badge <%= diffCls %>"><%= diffLabel %></span></td>
+                        <td data-label="Actions">
                             <div class="action-btns">
                                 <a href="${pageContext.request.contextPath}/viewFile?paperId=<%= paper.getPaperId() %>"
                                    target="_blank" class="act-btn act-view">
@@ -1059,10 +1060,26 @@
 <script>
 function toggleSidebar() {
     const sb = document.querySelector('.sidebar');
+    const body = document.body;
     if (sb) {
         sb.classList.toggle('open');
+        body.classList.toggle('sidebar-open');
     }
 }
+
+// Close sidebar when clicking backdrop
+document.addEventListener('click', function(e) {
+    const sidebar = document.querySelector('.sidebar');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const body = document.body;
+    
+    if (body.classList.contains('sidebar-open') && 
+        !sidebar.contains(e.target) && 
+        !menuToggle.contains(e.target)) {
+        sidebar.classList.remove('open');
+        body.classList.remove('sidebar-open');
+    }
+});
 </script>
 
 <script>
