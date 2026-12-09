@@ -49,53 +49,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - PaperWise</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/paperwise.css">
-        <script>
-        (function(){var t=localStorage.getItem('pw-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/admin-theme.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/tabler-icons/css/tabler-icons.min.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/fontawesome/css/all.min.css">
+    <script>
+        (function(){
+            var saved = localStorage.getItem('paperwise-theme');
+            if (!saved) {
+                saved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', saved);
+        })();
     </script>
-<script src="${pageContext.request.contextPath}/js/paperwise.js" defer></script>
-        <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/tabler-icons/css/tabler-icons.min.css">
-<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/fontawesome/css/all.min.css">
+    <script src="${pageContext.request.contextPath}/js/paperwise.js" defer></script>
+    <script src="${pageContext.request.contextPath}/resources/js/theme-toggle.js" defer></script>
     <style>
-        :root {
-            --bg-body: #f8fafc;
-            --bg-card: #ffffff;
-            --bg-sidebar: #0f2744;
-            --text-primary: #0f2744;
-            --text-secondary: #475569;
-            --text-muted: #64748b;
-            --border-color: #e2e8f0;
-            --border-faint: #f1f5f9;
-            --table-th-bg: #f8fafc;
-            --table-td-text: #334155;
-            --table-hover-bg: #f8fafc;
-            --btn-bg: #f1f5f9;
-            --input-bg: #ffffff;
-            --input-border: #cbd5e1;
-            --input-focus-bg: #ffffff;
-            --topbar-bg: #ffffff;
-            --bell-dot-border: #ffffff;
-        }
-
-        :root[data-theme="dark"] {
-            --bg-body: #0f172a;
-            --bg-card: #1e293b;
-            --bg-sidebar: #0a1628;
-            --text-primary: #f1f5f9;
-            --text-secondary: #94a3b8;
-            --text-muted: #64748b;
-            --border-color: #334155;
-            --border-faint: #1e293b;
-            --table-th-bg: #1e293b;
-            --table-td-text: #e2e8f0;
-            --table-hover-bg: rgba(255, 255, 255, 0.02);
-            --btn-bg: #1e293b;
-            --input-bg: #1e293b;
-            --input-border: #475569;
-            --input-focus-bg: #0f172a;
-            --topbar-bg: #111827;
-            --bell-dot-border: #1e293b;
-        }
-
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
@@ -260,13 +228,13 @@
         /* ── NOTIFICATION DROPDOWN ── */
         .notif-dropdown { display: none; position: absolute; top: calc(100% + 8px); right: 0;
                           width: 320px; background: var(--bg-card); border: 1px solid var(--border-color);
-                          border-radius: 14px; box-shadow: 0 8px 32px rgba(15,39,68,0.16);
+                          border-radius: 14px; box-shadow: var(--shadow-lg);
                           z-index: 9998; overflow: hidden; }
         .notif-dropdown.open { display: block; }
         .notif-header { display: flex; align-items: center; justify-content: space-between;
                         padding: 12px 16px; border-bottom: 1px solid var(--border-color); }
         .notif-header-title { font-size: 13px; font-weight: 700; color: var(--text-primary); }
-        .notif-mark-all { font-size: 11.5px; color: #3b82f6; background: none; border: none;
+        .notif-mark-all { font-size: 11.5px; color: var(--primary); background: none; border: none;
                           cursor: pointer; font-family: inherit; padding: 0; }
         .notif-mark-all:hover { text-decoration: underline; }
         .notif-list { max-height: 340px; overflow-y: auto; }
@@ -275,12 +243,11 @@
                       text-decoration: none; cursor: pointer; transition: background .15s;
                       width: 100%; text-align: left; border: none; font-family: inherit; }
         .notif-item:last-child { border-bottom: none; }
-        .notif-item.unread { background: #eff6ff; }
-        [data-theme="dark"] .notif-item.unread { background: #1e3a5f22; }
+        .notif-item.unread { background: var(--notif-unread-bg); }
         .notif-item:hover { background: var(--border-faint); }
-        .notif-icon { width: 30px; height: 30px; border-radius: 50%; background: #dbeafe;
+        .notif-icon { width: 30px; height: 30px; border-radius: 50%; background: var(--notif-icon-bg);
                       display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .notif-icon i { font-size: 13px; color: #2563eb; margin: 0; }
+        .notif-icon i { font-size: 13px; color: var(--notif-icon-color); margin: 0; }
         .notif-msg { font-size: 12.5px; color: var(--text-primary); line-height: 1.4; flex: 1; }
         .notif-time { font-size: 10.5px; color: var(--text-muted); margin-top: 3px; }
         .notif-empty { text-align: center; padding: 28px 16px; color: var(--text-muted);
@@ -291,12 +258,16 @@
 
         /* Alerts */
         .alert-success {
-            background: #f0fff4; border: 1px solid #9ae6b4; color: #276749;
+            background: var(--success-bg);
+            border: 1px solid var(--success-border);
+            color: var(--success-text);
             border-radius: 8px; padding: 10px 14px; margin-bottom: 16px;
             font-size: 13px; display: flex; align-items: center; gap: 8px;
         }
         .alert-error {
-            background: #fff0f0; border: 1px solid #f5c6cb; color: #c0392b;
+            background: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+            color: var(--danger-text);
             border-radius: 8px; padding: 10px 14px; margin-bottom: 16px;
             font-size: 13px; display: flex; align-items: center; gap: 8px;
         }
@@ -329,10 +300,10 @@
             flex-shrink: 0;
         }
         .stat-icon i { font-size: 15px; margin: 0; }
-        .stat-icon.blue   { background: #eef2ff; color: #4338ca; }
-        .stat-icon.green  { background: #f0fdf4; color: #166534; }
-        .stat-icon.orange { background: #fff7ed; color: #9a3412; }
-        .stat-icon.pink   { background: #fff0f6; color: #9d174d; }
+        .stat-icon.blue   { background: var(--stat-icon-blue-bg); color: var(--stat-icon-blue-text); }
+        .stat-icon.green  { background: var(--stat-icon-green-bg); color: var(--stat-icon-green-text); }
+        .stat-icon.orange { background: var(--stat-icon-orange-bg); color: var(--stat-icon-orange-text); }
+        .stat-icon.pink   { background: var(--stat-icon-pink-bg); color: var(--stat-icon-pink-text); }
         .stat-body .stat-num   { font-size: 26px; font-weight: 700; color: var(--text-primary); line-height: 1.1; letter-spacing: -0.5px; }
         .stat-body .stat-label { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; letter-spacing: 0.01em; }
 
@@ -363,8 +334,8 @@
             border-radius: 20px;
             font-weight: 500;
         }
-        .count-pill.indigo { background: #eef2ff; color: #3730a3; }
-        .count-pill.amber  { background: #fff4e0; color: #854f0b; }
+        .count-pill.indigo { background: var(--badge-indigo-bg); color: var(--badge-indigo-text); }
+        .count-pill.amber  { background: var(--badge-amber-bg); color: var(--badge-amber-text); }
 
         .btn-upload {
             display: inline-flex;
@@ -408,8 +379,8 @@
         .data-table tbody tr:hover td { background: var(--table-hover-bg); }
         .td-subject { font-weight: 600; color: var(--text-primary); }
 
-        .code-pill { background: #eef2ff; color: #3730a3; font-size: 11.5px; border-radius: 6px; padding: 3px 8px; font-weight: 500; border: 1px solid #ddd6fe; }
-        .year-pill  { background: #f0f9ff; color: #0369a1; font-size: 11.5px; border-radius: 6px; padding: 3px 8px; font-weight: 500; border: 1px solid #bae6fd; }
+        .code-pill { background: var(--badge-code-bg); color: var(--badge-code-text); font-size: 11.5px; border-radius: 6px; padding: 3px 8px; font-weight: 500; border: 1px solid var(--badge-code-border); }
+        .year-pill  { background: var(--badge-year-bg); color: var(--badge-year-text); font-size: 11.5px; border-radius: 6px; padding: 3px 8px; font-weight: 500; border: 1px solid var(--badge-year-border); }
 
         .diff-badge, .status-pill {
             font-size: 11.5px;
@@ -446,23 +417,6 @@
             border: 1px solid #e5e7eb !important;
         }
 
-        [data-theme="dark"] .diff-badge,
-        [data-theme="dark"] .status-pill,
-        [data-theme="dark"] .code-pill,
-        [data-theme="dark"] .year-pill {
-            opacity: 0.9;
-        }
-        [data-theme="dark"] .code-pill {
-            background: #1e3a5f;
-            color: #93c5fd;
-            border: 1px solid #1e40af;
-        }
-        [data-theme="dark"] .year-pill {
-            background: #1e293b;
-            color: #94a3b8;
-            border: 1px solid #334155;
-        }
-
         .action-btns { display: flex; gap: 5px; flex-wrap: wrap; }
         .act-btn {
             display: inline-flex;
@@ -479,10 +433,10 @@
         }
         .act-btn i { font-size: 10px; margin: 0; }
         .act-btn:hover { opacity: 0.82; }
-        .act-view     { background: #eff6ff; color: #1d4ed8; }
-        .act-download { background: #f0fdf4; color: #166534; }
-        .act-edit     { background: #fff7ed; color: #9a3412; }
-        .act-delete   { background: #fef2f2; color: #991b1b; }
+        .act-view     { background: var(--info-bg); color: var(--info-text); }
+        .act-download { background: var(--success-bg-dark); color: var(--success-text-dark); }
+        .act-edit     { background: var(--warning-bg); color: var(--warning-text); }
+        .act-delete   { background: var(--danger-bg-dark); color: var(--danger-text-dark); }
 
         /* Empty state */
         .empty-state {
@@ -600,7 +554,7 @@
 }
 
 .pw-toast {
-  background: #0f2744;
+  background: var(--bg-sidebar);
   color: #fff;
   border-radius: 12px;
   padding: 12px 18px;
@@ -612,7 +566,7 @@
   gap: 10px;
   min-width: 260px;
   max-width: 380px;
-  box-shadow: 0 8px 24px rgba(15,39,68,0.18);
+  box-shadow: var(--shadow-lg);
   opacity: 0;
   transform: translateY(16px) scale(0.97);
   transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
@@ -624,10 +578,10 @@
   transform: translateY(0) scale(1);
 }
 
-.pw-toast.success .pw-toast-icon { color: #4ade80; }
-.pw-toast.error .pw-toast-icon   { color: #f87171; }
-.pw-toast.info .pw-toast-icon    { color: #60a5fa; }
-.pw-toast.warning .pw-toast-icon { color: #fbbf24; }
+.pw-toast.success .pw-toast-icon { color: var(--success); }
+.pw-toast.error .pw-toast-icon   { color: var(--danger); }
+.pw-toast.info .pw-toast-icon    { color: var(--info); }
+.pw-toast.warning .pw-toast-icon { color: var(--warning); }
 
 .pw-toast-icon { font-size: 18px; flex-shrink: 0; }
 .pw-toast-msg  { flex: 1; line-height: 1.4; }
@@ -796,7 +750,7 @@
                 </div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon pink" style="background:#dbeafe;color:#2563eb;"><i class="fa-solid fa-bookmark"></i></div>
+                <div class="stat-icon pink"><i class="fa-solid fa-bookmark"></i></div>
                 <div class="stat-body">
                     <div class="stat-num"><%= totalUsefulMarks %></div>
                     <div class="stat-label">Total Useful Marks</div>
@@ -845,7 +799,7 @@
                         <td class="td-subject">
                             <%= paper.getSubjectName() %>
                             <% if (paper.getDescription() != null && !paper.getDescription().isEmpty()) { %>
-                                <div style="font-size:11px;color:#64748b;margin-top:3px;font-style:italic"><%= paper.getDescription() %></div>
+                                <div style="font-size:11px;color:var(--text-muted);margin-top:3px;font-style:italic"><%= paper.getDescription() %></div>
                             <% } %>
                         </td>
                         <td><span class="code-pill"><%= paper.getSubjectCode() %></span></td>
@@ -853,17 +807,17 @@
                         <td><%= paper.getChapter() != null ? paper.getChapter() : "-" %></td>
                         <td>
                             <% if (paper.getExamType() != null && !paper.getExamType().isEmpty()) { %>
-                                <span style="background:#e0e7ff;color:#3730a3;font-size:11px;font-weight:600;border-radius:5px;padding:2px 8px;display:inline-block;white-space:nowrap"><%= paper.getExamType() %></span>
+                                <span class="count-pill indigo" style="display:inline-block;white-space:nowrap"><%= paper.getExamType() %></span>
                             <% } else { %>
-                                <span style="color:#9ca3af;font-size:12px">—</span>
+                                <span style="color:var(--text-muted);font-size:12px">—</span>
                             <% } %>
                         </td>
                         <td><%= paper.getUploaderUsername() != null ? paper.getUploaderUsername() : "Unknown" %></td>
-                        <td style="color:#64748b;font-size:12px;white-space:nowrap">
+                        <td style="color:var(--text-muted);font-size:12px;white-space:nowrap">
                             <% if (paper.getCreatedAt() != null) { %>
                                 <%= paper.getCreatedAt().format(java.time.format.DateTimeFormatter.ofPattern("MMM dd, yyyy")) %>
                             <% } else { %>
-                                <span style="color:#94a3b8;font-style:italic">—</span>
+                                <span style="color:var(--text-muted);font-style:italic">—</span>
                             <% } %>
                         </td>
                         <td><span class="diff-badge <%= diffCls %>"><%= diffLabel %></span></td>
@@ -901,12 +855,12 @@
                                 %>
                                 <%-- Toggle button --%>
                                 <button type="button" onclick="toggleComments('comments-<%= paper.getPaperId() %>')"
-                                        style="background:none;border:none;color:#64748b;font-size:12px;font-weight:500;cursor:pointer;padding:6px 0;display:flex;align-items:center;gap:6px;font-family:inherit">
-                                    <i class="ti ti-message-circle" style="font-size:15px;color:#64748b"></i>
+                                        style="background:none;border:none;color:var(--text-muted);font-size:12px;font-weight:500;cursor:pointer;padding:6px 0;display:flex;align-items:center;gap:6px;font-family:inherit">
+                                    <i class="ti ti-message-circle" style="font-size:15px;color:var(--text-muted)"></i>
                                     Comments
-                                    <span style="background:#e5e7eb;color:#374151;border-radius:50%;min-width:20px;height:20px;padding:0 6px;font-size:10px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;line-height:1"><%= commentCount %></span>
+                                    <span style="background:var(--btn-bg);color:var(--text-primary);border-radius:50%;min-width:20px;height:20px;padding:0 6px;font-size:10px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;line-height:1"><%= commentCount %></span>
                                 </button>
-                                <div id="comments-<%= paper.getPaperId() %>" style="display:none;margin-top:8px;background:#ffffff;border:1px solid #e5e7eb;border-radius:8px;padding:12px 14px">
+                                <div id="comments-<%= paper.getPaperId() %>" style="display:none;margin-top:8px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:8px;padding:12px 14px">
                                     <%-- Existing comments --%>
                                     <% if (commentList != null && !commentList.isEmpty()) {
                                         for (PaperComment comment : commentList) {
@@ -915,17 +869,17 @@
                                                 : "U";
                                     %>
                                             <div style="display:flex;align-items:flex-start;gap:10px;padding:8px 0">
-                                                <div style="width:28px;height:28px;border-radius:50%;background:#dbeafe;color:#1e40af;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0">
+                                                <div style="width:28px;height:28px;border-radius:50%;background:var(--notif-icon-bg);color:var(--notif-icon-color);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0">
                                                     <%= initial %>
                                                 </div>
                                                 <div style="flex:1;min-width:0">
-                                                    <div style="font-size:12.5px;font-weight:700;color:#1a2740;line-height:1.3">
+                                                    <div style="font-size:12.5px;font-weight:700;color:var(--text-primary);line-height:1.3">
                                                         <%= comment.getUsername() %>
-                                                        <span style="font-size:10.5px;color:#94a3b8;font-weight:400;margin-left:6px">
+                                                        <span style="font-size:10.5px;color:var(--text-muted);font-weight:400;margin-left:6px">
                                                             <%= comment.getCreatedAt() %>
                                                         </span>
                                                     </div>
-                                                    <div style="font-size:13px;color:#374151;margin-top:4px;line-height:1.45;font-weight:400">
+                                                    <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;line-height:1.45;font-weight:400">
                                                         <%= comment.getCommentText() %>
                                                     </div>
                                                 </div>
@@ -939,7 +893,7 @@
                                                     <form action="<%= request.getContextPath() %>/deleteComment" method="post" style="display:inline;margin:0">
                                                         <input type="hidden" name="commentId" value="<%= comment.getCommentId() %>">
                                                         <input type="hidden" name="redirectUrl" value="<%= request.getContextPath() %>/adminDashboard">
-                                                        <button type="submit" style="background:none;border:none;color:#ef4444;cursor:pointer;font-size:11px;padding:0">
+                                                        <button type="submit" style="background:none;border:none;color:var(--danger);cursor:pointer;font-size:11px;padding:0">
                                                             <i class="ti ti-trash"></i>
                                                         </button>
                                                     </form>
@@ -956,15 +910,15 @@
                                                     );
                                             %>
                                                 <div style="display:flex;align-items:flex-start;gap:8px;padding:8px 0;margin-left:38px">
-                                                    <div style="width:24px;height:24px;border-radius:50%;background:#f3e8ff;color:#7e22ce;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0">
+                                                    <div style="width:24px;height:24px;border-radius:50%;background:var(--badge-purple-bg);color:var(--badge-purple-text);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0">
                                                         <%= replyInitial %>
                                                     </div>
                                                     <div style="flex:1;min-width:0">
-                                                        <div style="font-size:12px;font-weight:700;color:#1a2740;line-height:1.3">
+                                                        <div style="font-size:12px;font-weight:700;color:var(--text-primary);line-height:1.3">
                                                             <%= reply.getUsername() %>
-                                                            <span style="font-size:10px;color:#94a3b8;font-weight:400;margin-left:6px"><%= reply.getCreatedAt() %></span>
+                                                            <span style="font-size:10px;color:var(--text-muted);font-weight:400;margin-left:6px"><%= reply.getCreatedAt() %></span>
                                                         </div>
-                                                        <div style="font-size:13px;color:#374151;margin-top:3px;line-height:1.45"><%= reply.getCommentText() %></div>
+                                                        <div style="font-size:13px;color:var(--text-secondary);margin-top:3px;line-height:1.45"><%= reply.getCommentText() %></div>
                                                     </div>
                                                     <% if (canDelReply) { %>
                                                     <form action="<%= request.getContextPath() %>/deleteComment" method="post" style="display:inline;margin:0">
@@ -972,7 +926,7 @@
                                                         <input type="hidden" name="redirectUrl" value="<%= request.getContextPath() %>/adminDashboard">
                                                         <button type="submit"
                                                                 onclick="return confirm('Delete this reply?')"
-                                                                style="background:none;border:none;color:#dc2626;cursor:pointer;font-size:11px;display:flex;align-items:center;padding:0">
+                                                                style="background:none;border:none;color:var(--danger);cursor:pointer;font-size:11px;display:flex;align-items:center;padding:0">
                                                             <i class="ti ti-trash"></i>
                                                         </button>
                                                     </form>
@@ -982,7 +936,7 @@
                                             } %>
                                             <% if (loggedInUser != null && comment.getUserId() != loggedInUser.getUserId()) { %>
                                                 <button type="button" onclick="toggleReplyForm('admin-reply-<%= paper.getPaperId() %>-<%= comment.getCommentId() %>')"
-                                                        style="background:none;border:none;color:#6b7280;font-size:11px;cursor:pointer;margin-left:38px;margin-top:2px;display:inline-flex;align-items:center;gap:4px;padding:2px 0;font-family:inherit">
+                                                        style="background:none;border:none;color:var(--text-muted);font-size:11px;cursor:pointer;margin-left:38px;margin-top:2px;display:inline-flex;align-items:center;gap:4px;padding:2px 0;font-family:inherit">
                                                     <i class="ti ti-arrow-back-up" style="font-size:12px"></i> Reply
                                                 </button>
                                                 <div id="admin-reply-<%= paper.getPaperId() %>-<%= comment.getCommentId() %>" style="display:none;margin-left:28px;margin-top:6px">
@@ -991,9 +945,9 @@
                                                         <input type="hidden" name="parentCommentId" value="<%= comment.getCommentId() %>">
                                                         <input type="hidden" name="redirectUrl" value="<%= request.getContextPath() %>/adminDashboard">
                                                         <input type="text" name="commentText" placeholder="Write a reply..." maxlength="200" required
-                                                               style="flex:1;padding:6px 10px;border:1.5px solid #e2e8f0;border-radius:7px;font-size:12px;font-family:inherit;outline:none;background:#f8fafc">
+                                                               style="flex:1;padding:6px 10px;border:1.5px solid var(--border-color);border-radius:7px;font-size:12px;font-family:inherit;outline:none;background:var(--input-bg);color:var(--text-primary)">
                                                         <button type="submit"
-                                                                style="background:#0f1b2d;color:#fff;border:none;border-radius:7px;padding:6px 12px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap">
+                                                                style="background:var(--bg-sidebar);color:#fff;border:none;border-radius:7px;padding:6px 12px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap">
                                                             Post Reply
                                                         </button>
                                                     </form>
@@ -1001,7 +955,7 @@
                                             <% } %>
                                     <%  }
                                     } else { %>
-                                        <div style="font-size:12px;color:#94a3b8;font-style:italic;padding:4px 0">
+                                        <div style="font-size:12px;color:var(--text-muted);font-style:italic;padding:4px 0">
                                             No comments yet. Be the first to comment!
                                         </div>
                                     <% } %>
@@ -1011,7 +965,7 @@
                                         <input type="hidden" name="paperId" value="<%= paper.getPaperId() %>">
                                         <input type="hidden" name="redirectUrl" value="<%= request.getContextPath() %>/adminDashboard">
                                         <input type="text" name="commentText" placeholder="Add a comment..." maxlength="300" required style="flex:1;padding:8px 12px;border:1.5px solid var(--border-color);border-radius:10px;font-size:13px;font-family:inherit;outline:none;background:var(--input-bg);color:var(--text-primary)">
-                                        <button type="submit" style="background:#0f2744;color:#fff;border:none;border-radius:10px;padding:8px 16px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit">
+                                        <button type="submit" style="background:var(--bg-sidebar);color:#fff;border:none;border-radius:10px;padding:8px 16px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit">
                                             Post
                                         </button>
                                     </form>
@@ -1025,7 +979,7 @@
             </div>
             <% } else { %>
             <div class="empty-state">
-                <i class="fa-regular fa-folder-open" style="color:#cbd5e0;"></i>
+                <i class="fa-regular fa-folder-open" style="color:var(--text-muted);"></i>
                 <p>No papers uploaded yet.</p>
             </div>
             <% } %>
@@ -1065,7 +1019,7 @@
                     </div>
                 <% } } else { %>
                     <div class="empty-state" style="padding:28px 20px;">
-                        <i class="ti ti-folder-off" style="color:#cbd5e0; font-size:28px;"></i>
+                        <i class="ti ti-folder-off" style="color:var(--text-muted); font-size:28px;"></i>
                         <p>No requests yet.</p>
                     </div>
                 <% } %>
