@@ -31,6 +31,7 @@
     <title>Announcements - PaperWise</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/paperwise.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/admin-theme.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/admin-responsive.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/tabler-icons/css/tabler-icons.min.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/fontawesome/css/all.min.css">
     <script src="${pageContext.request.contextPath}/resources/js/theme-toggle.js"></script>
@@ -117,18 +118,7 @@
         .empty-state p { font-size: 13.5px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
         .empty-state span { font-size: 12.5px; }
 
-        /* ── RESPONSIVE ── */
-        .menu-toggle { display: none; background: none; border: none; font-size: 18px;
-                       cursor: pointer; color: var(--text-primary); padding: 8px 0; margin-right: 12px; }
-        @media (max-width: 768px) {
-            .sidebar { position: fixed; left: -220px; z-index: 9999;
-                       box-shadow: 4px 0 15px rgba(0,0,0,0.25); transition: left 0.3s ease; }
-            .sidebar.open { left: 0; }
-            .main { margin-left: 0; }
-            .topbar { padding: 0 16px; }
-            .menu-toggle { display: block !important; }
-            .content { padding: 16px; }
-        }
+        /* ── RESPONSIVE ── handled by admin-responsive.css ── */
         /* ── NOTIFICATION BELL & DROPDOWN ── */
         .notif-wrap { position: relative; }
         .notif-dot { position: absolute; top: 5px; right: 5px; min-width: 16px; height: 16px;
@@ -301,9 +291,27 @@
 </div><!-- /main -->
 
 <script>
+// Sidebar toggle with backdrop support
 function toggleSidebar() {
-    document.getElementById('sidebarNav').classList.toggle('open');
+    const sb = document.querySelector('.sidebar');
+    const body = document.body;
+    if (sb) {
+        sb.classList.toggle('open');
+        body.classList.toggle('sidebar-open');
+    }
 }
+// Close sidebar when clicking backdrop
+document.addEventListener('click', function(e) {
+    const sidebar = document.querySelector('.sidebar');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const body = document.body;
+    if (body.classList.contains('sidebar-open') && 
+        sidebar && !sidebar.contains(e.target) && 
+        menuToggle && !menuToggle.contains(e.target)) {
+        sidebar.classList.remove('open');
+        body.classList.remove('sidebar-open');
+    }
+});
 </script>
 
 <div class="pw-toast-container" id="pwToastContainer"></div>

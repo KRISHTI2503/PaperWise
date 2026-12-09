@@ -58,6 +58,7 @@
     <title>Student Dashboard - PaperWise</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/paperwise.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/admin-theme.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/admin-responsive.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/tabler-icons/css/tabler-icons.min.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/fontawesome/css/all.min.css">
     <script src="${pageContext.request.contextPath}/resources/js/theme-toggle.js"></script>
@@ -463,40 +464,7 @@
         .btn-submit-request:hover { background: var(--primary-hover); }
         .btn-submit-request:disabled { background: var(--text-muted); cursor: not-allowed; }
 
-        @media (max-width: 768px) {
-            body {
-                flex-direction: column;
-            }
-            .sidebar {
-                position: fixed;
-                left: -220px;
-                top: 0;
-                bottom: 0;
-                z-index: 9999;
-                box-shadow: 4px 0 15px rgba(0, 0, 0, 0.25);
-                transition: left 0.3s ease;
-            }
-            .sidebar.open {
-                left: 0;
-            }
-            .topbar {
-                padding: 0 16px;
-            }
-            .menu-toggle {
-                display: block !important;
-            }
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-            .content {
-                padding: 16px;
-            }
-            .data-table-container {
-                width: 100%;
-                overflow-x: auto;
-                -webkit-overflow-scrolling: touch;
-            }
-        }
+        /* ── RESPONSIVE ── handled by admin-responsive.css ── */
     
 .pw-toast-container {
   position: fixed;
@@ -1834,6 +1802,28 @@ document.addEventListener('click', function(e) {
     if (wrap && !wrap.contains(e.target)) {
         var dd = document.getElementById('notifDropdown');
         if (dd) dd.classList.remove('open');
+    }
+});
+
+// Sidebar toggle with backdrop support
+function toggleSidebar() {
+    const sb = document.querySelector('.sidebar');
+    const body = document.body;
+    if (sb) {
+        sb.classList.toggle('open');
+        body.classList.toggle('sidebar-open');
+    }
+}
+// Close sidebar when clicking backdrop
+document.addEventListener('click', function(e) {
+    const sidebar = document.querySelector('.sidebar');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const body = document.body;
+    if (body.classList.contains('sidebar-open') && 
+        sidebar && !sidebar.contains(e.target) && 
+        menuToggle && !menuToggle.contains(e.target)) {
+        sidebar.classList.remove('open');
+        body.classList.remove('sidebar-open');
     }
 });
 </script>

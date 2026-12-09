@@ -35,6 +35,7 @@
     <title>Exam Schedule - PaperWise</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/paperwise.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/admin-theme.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/admin-responsive.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/tabler-icons/css/tabler-icons.min.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/fontawesome/css/all.min.css">
     <script src="${pageContext.request.contextPath}/resources/js/theme-toggle.js"></script>
@@ -154,19 +155,7 @@
             box-shadow: 0 2px 4px rgba(29, 78, 216, 0.12);
         }
 
-        /* ── RESPONSIVE ── */
-        .menu-toggle { display:none; background:none; border:none; font-size:18px;
-                       cursor:pointer; color:var(--text-primary); padding:8px 0; margin-right:12px; }
-        @media(max-width:768px) {
-            .sidebar { position:fixed; left:-220px; z-index:9999;
-                       box-shadow:4px 0 15px rgba(0,0,0,0.25); transition:left .3s ease; }
-            .sidebar.open { left:0; }
-            .main { margin-left:0; }
-            .topbar { padding:0 16px; }
-            .menu-toggle { display:block !important; }
-            .content { padding:16px; }
-            .exams-grid { grid-template-columns:1fr; }
-        }
+        /* ── RESPONSIVE ── handled by admin-responsive.css ── */
         /* ── NOTIFICATION BELL & DROPDOWN ── */
         .notif-wrap { position: relative; }
         .notif-dot { position: absolute; top: 5px; right: 5px; min-width: 16px; height: 16px;
@@ -358,9 +347,27 @@
 </div><!-- /main -->
 
 <script>
+// Sidebar toggle with backdrop support
 function toggleSidebar() {
-    document.getElementById('sidebarNav').classList.toggle('open');
+    const sb = document.querySelector('.sidebar');
+    const body = document.body;
+    if (sb) {
+        sb.classList.toggle('open');
+        body.classList.toggle('sidebar-open');
+    }
 }
+// Close sidebar when clicking backdrop
+document.addEventListener('click', function(e) {
+    const sidebar = document.querySelector('.sidebar');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const body = document.body;
+    if (body.classList.contains('sidebar-open') && 
+        sidebar && !sidebar.contains(e.target) && 
+        menuToggle && !menuToggle.contains(e.target)) {
+        sidebar.classList.remove('open');
+        body.classList.remove('sidebar-open');
+    }
+});
 </script>
 <script>
 function toggleNotifDropdown(e) {
