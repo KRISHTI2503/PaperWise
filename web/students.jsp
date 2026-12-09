@@ -38,46 +38,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Students - PaperWise</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/paperwise.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/admin-theme.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/tabler-icons/css/tabler-icons.min.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/fontawesome/css/all.min.css">
+    <script>
+        (function(){
+            var saved = localStorage.getItem('paperwise-theme');
+            if (!saved) {
+                saved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', saved);
+        })();
+    </script>
     <script src="${pageContext.request.contextPath}/js/paperwise.js" defer></script>
-        <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/tabler-icons/css/tabler-icons.min.css">
-<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/fontawesome/css/all.min.css">
+    <script src="${pageContext.request.contextPath}/resources/js/theme-toggle.js" defer></script>
     <style>
-        
-        :root {
-            --bg-body: #f8fafc;
-            --bg-card: #ffffff;
-            --bg-sidebar: #0f2744;
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
-            --text-muted: #94a3b8;
-            --border-color: #e2e8f0;
-            --border-faint: #f1f5f9;
-            --table-th-bg: #f8fafc;
-            --table-hover-bg: #f8fafc;
-            --btn-bg: #f1f5f9;
-            --input-bg: #ffffff;
-            --topbar-bg: #ffffff;
-            --bell-dot-border: #ffffff;
-            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-        }
-        [data-theme="dark"] {
-            --bg-body: #0b1329;
-            --bg-card: #152238;
-            --bg-sidebar: #080e1c;
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --text-muted: #64748b;
-            --border-color: #223554;
-            --border-faint: #1b2a47;
-            --table-th-bg: #0f1a30;
-            --table-hover-bg: #1e2d4a;
-            --btn-bg: #1c2e4a;
-            --input-bg: #131f33;
-            --topbar-bg: #111827;
-            --bell-dot-border: #1e293b;
-        }
-
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
