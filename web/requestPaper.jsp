@@ -872,7 +872,8 @@
                                                 <i class="fa-solid fa-edit"></i> Edit
                                             </button>
                                         <% } %>
-                                        <% if ("pending".equals(status) || "rejected".equals(status)) { %>
+                                        <!-- Students can delete pending, completed (approved), and rejected requests -->
+                                        <% if ("pending".equals(status) || "completed".equals(status) || "rejected".equals(status)) { %>
                                             <form method="post" action="${pageContext.request.contextPath}/deleteRequest"
                                                   onsubmit="return confirm('Delete this request?')" style="display:inline;">
                                                 <input type="hidden" name="requestId" value="<%= req.getRequestId() %>">
