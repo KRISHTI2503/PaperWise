@@ -63,75 +63,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Paper Requests - PaperWise</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/paperwise.css">
-        <script>
-        (function(){var t=localStorage.getItem('pw-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();
-    </script>
-<script src="${pageContext.request.contextPath}/js/paperwise.js" defer></script>
-        <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/tabler-icons/css/tabler-icons.min.css">
-<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/admin-theme.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/tabler-icons/css/tabler-icons.min.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/fontawesome/css/all.min.css">
+    <script src="${pageContext.request.contextPath}/resources/js/theme-toggle.js"></script>
+    <script src="${pageContext.request.contextPath}/js/paperwise.js" defer></script>
     <style>
-        :root {
-            --bg-body: #f7f9fc;
-            --bg-card: #ffffff;
-            --bg-sidebar: #0f2744;
-            --text-primary: #0d1b2a;
-            --text-secondary: #4f7396;
-            --text-muted: #6b7280;
-            --border-color: #e8edf2;
-            --border-faint: #f0f4f8;
-            --table-th-bg: #f8fafc;
-            --table-td-text: #1f2937;
-            --table-hover-bg: #f0f7ff;
-            --btn-bg: #f0f4f8;
-            --input-bg: #f9fafb;
-            --input-focus-bg: #ffffff;
-            --input-border: #e5e7eb;
-        }
-
-        [data-theme="dark"] {
-            --bg-body: #0f172a;
-            --bg-card: #1e293b;
-            --bg-card-hover: #263348;
-            --bg-input: #1e293b;
-            --bg-table-head: #1a2744;
-            --bg-row-hover: #1e2d44;
-            --text-primary: #f1f5f9;
-            --text-secondary: #94a3b8;
-            --text-muted: #64748b;
-            --text-heading: #e2e8f0;
-            --border-color: #334155;
-            --border-light: #1e293b;
-            --bg-sidebar: #0a1628;
-            --topbar-bg: #111827;
-            --topbar-border: #1e293b;
-            --table-th-bg: #1a2744;
-            --table-td-text: #f1f5f9;
-            --table-hover-bg: #1e2d44;
-            --btn-bg: #1e293b;
-            --input-bg: #1e293b;
-            --input-focus-bg: #0f172a;
-            --input-border: #334155;
-            --border-faint: #1e293b;
-        }
-
-        [data-theme="dark"] .status-pill,
-        [data-theme="dark"] .code-pill {
-            opacity: 0.9;
-        }
-
-        [data-theme="dark"] .code-pill {
-            background: #1e3a5f;
-            color: #93c5fd;
-            border-color: #1e40af;
-        }
-
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-            background: var(--bg-body);
             min-height: 100vh;
             display: flex;
-            transition: background 0.3s;
         }
 
         .sb, .sidebar {
@@ -371,15 +313,15 @@
         .data-table tbody tr:hover td { background: var(--table-hover-bg); }
         .td-subject { font-weight: 600; color: var(--text-primary); }
         .code-pill {
-            background: #dbeafe;
-            color: #1d4ed8;
+            background: var(--badge-code-bg);
+            color: var(--badge-code-text);
             font-size: 11px;
             border-radius: 6px;
             padding: 3px 8px;
             font-weight: 500;
             display: inline-block;
         }
-        .year-val { color: #c2410c; font-weight: 600; }
+        .year-val { color: var(--warning-text); font-weight: 600; }
         .desc-cell {
             color: var(--text-muted);
             font-size: 12.5px;
@@ -400,9 +342,10 @@
             font-weight: 600;
         }
         .status-pill i { font-size: 12px; margin: 0; }
-        .s-pending { background: #fef9c3; color: #92400e; }
-        .s-completed { background: #e8f5e9; color: #1b5e20; }
-        .s-rejected { background: #fee2e2; color: #991b1b; }
+        .s-pending { background: var(--badge-status-pending-bg); color: var(--badge-status-pending-text); }
+        .s-approved { background: var(--info-bg); color: var(--info-text); }
+        .s-completed { background: var(--badge-status-completed-bg); color: var(--badge-status-completed-text); }
+        .s-rejected { background: var(--badge-status-rejected-bg); color: var(--badge-status-rejected-text); }
         .btn-delete {
             background: #fee2e2;
             color: #991b1b;
