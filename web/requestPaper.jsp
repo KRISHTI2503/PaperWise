@@ -763,16 +763,16 @@
                                 String descStr = req.getDescription() != null ? req.getDescription() : "";
                             %>
                                 <tr>
-                                    <td><span class="td-subject"><%= req.getSubjectName() %></span></td>
-                                    <td><span class="code-pill"><%= req.getSubjectCode() %></span></td>
-                                    <td><span class="year-val"><%= req.getYear() %></span></td>
-                                    <td><span class="desc-cell" title="<%= descStr %>"><%= descStr.isEmpty() ? "-" : descStr %></span></td>
-                                    <td>
+                                    <td data-label="Subject"><span class="td-subject"><%= req.getSubjectName() %></span></td>
+                                    <td data-label="Code"><span class="code-pill"><%= req.getSubjectCode() %></span></td>
+                                    <td data-label="Year"><span class="year-val"><%= req.getYear() %></span></td>
+                                    <td data-label="Description"><span class="desc-cell" title="<%= descStr %>"><%= descStr.isEmpty() ? "-" : descStr %></span></td>
+                                    <td data-label="Status">
                                         <span class="status-pill <%= statusClass %>">
                                             <i class="fa-solid <%= statusIcon %>"></i> <%= statusLabel %>
                                         </span>
                                     </td>
-                                    <td style="max-width:200px">
+                                    <td data-label="Admin Message" style="max-width:200px">
                                         <% if (req.getAdminMessage() != null && !req.getAdminMessage().isEmpty()) { %>
                                         <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:7px;padding:7px 10px;font-size:12px;color:#1e40af;line-height:1.4">
                                             <div style="display:flex;align-items:center;gap:5px;margin-bottom:3px">
@@ -788,8 +788,8 @@
                                         <span style="color:#94a3b8;font-size:11.5px;font-style:italic">-</span>
                                         <% } %>
                                     </td>
-                                    <td><span class="date-cell"><%= dateStr %></span></td>
-                                    <td>
+                                    <td data-label="Requested At"><span class="date-cell"><%= dateStr %></span></td>
+                                    <td data-label="Action">
                                         <% if ("pending".equals(status)) { %>
                                             <button type="button" class="btn-edit"
                                                     onclick="openEditModal(<%= req.getRequestId() %>, '<%= req.getSubjectName().replace("'", "\\'") %>', '<%= req.getSubjectCode() %>', <%= req.getYear() %>, '<%= descStr.replace("'", "\\'").replace("\n", " ") %>')">

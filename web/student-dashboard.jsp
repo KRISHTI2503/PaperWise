@@ -883,7 +883,7 @@
                     data-subj="<%= paper.getSubjectName().toLowerCase() %>"
                     data-diff="<%= dom %>"
                     data-exam="<%= examAttr %>">
-                    <td class="td-subject">
+                    <td class="td-subject" data-label="Subject">
                         <span class="ft-badge <%= ftClass %>"><%= ftLabel %></span><%= paper.getSubjectName() %>
                         <% if (paper.isPopular()) { %>
                             <span class="pop-badge"><i class="ti ti-flame" style="color:#ea580c;font-size:11px"></i> Popular</span>
@@ -892,10 +892,10 @@
                             <div style="font-size:11px;color:#64748b;margin-top:3px;font-style:italic"><%= paper.getDescription() %></div>
                         <% } %>
                     </td>
-                    <td><span class="code-pill"><%= paper.getSubjectCode() %></span></td>
-                    <td class="year-cell"><span class="year-pill"><%= paper.getYear() %></span></td>
-                    <td><%= paper.getChapter() != null ? paper.getChapter() : "-" %></td>
-                    <td>
+                    <td data-label="Code"><span class="code-pill"><%= paper.getSubjectCode() %></span></td>
+                    <td class="year-cell" data-label="Year"><span class="year-pill"><%= paper.getYear() %></span></td>
+                    <td data-label="Chapter"><%= paper.getChapter() != null ? paper.getChapter() : "-" %></td>
+                    <td data-label="Exam Type">
                         <% String examType = paper.getExamType();
                            if (examType != null && !examType.isEmpty()) {
                                 String examBg = "#f1f5f9", examColor = "#475569";
@@ -909,8 +909,8 @@
                             <span style="color:#94a3b8;font-size:11px;font-style:italic">—</span>
                         <% } %>
                     </td>
-                    <td><span class="useful-num"><%= paper.getUsefulCount() %></span></td>
-                    <td>
+                    <td data-label="Useful"><span class="useful-num"><%= paper.getUsefulCount() %></span></td>
+                    <td data-label="Difficulty">
                         <span class="diff-badge <%= diffCls %>">
                             <%= diffLabel %>
                         </span>
@@ -923,8 +923,8 @@
                         </div>
                         <% } %>
                     </td>
-                    <td class="date-cell"><%= uploadedDate %></td>
-                    <td>
+                    <td class="date-cell" data-label="Uploaded"><%= uploadedDate %></td>
+                    <td data-label="Actions">
                         <div style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;margin-bottom:5px">
                             <a href="${pageContext.request.contextPath}/viewFile?paperId=<%= paper.getPaperId() %>"
                                target="_blank" class="act-btn act-view">
@@ -1140,18 +1140,18 @@
                     else if ("completed".equals(st)) { stCls = "s-completed"; stIcon = "fa-solid fa-circle-check"; }
                 %>
                 <tr id="req-row-<%= req.getRequestId() %>">
-                    <td class="td-subject"><%= req.getSubjectName() %></td>
-                    <td><span class="code-pill"><%= req.getSubjectCode() %></span></td>
-                    <td><span class="year-pill"><%= req.getYear() %></span></td>
-                    <td style="max-width:180px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                    <td class="td-subject" data-label="Subject Name"><%= req.getSubjectName() %></td>
+                    <td data-label="Code"><span class="code-pill"><%= req.getSubjectCode() %></span></td>
+                    <td data-label="Year"><span class="year-pill"><%= req.getYear() %></span></td>
+                    <td data-label="Description" style="max-width:180px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                         <%= req.getDescription() != null && !req.getDescription().isEmpty() ? req.getDescription() : "-" %>
                     </td>
-                    <td>
+                    <td data-label="Status">
                         <span class="status-pill <%= stCls %>">
                             <i class="<%= stIcon %>"></i> <%= st %>
                         </span>
                     </td>
-                    <td style="max-width:200px">
+                    <td data-label="Admin Message" style="max-width:200px">
                         <% if (req.getAdminMessage() != null && !req.getAdminMessage().isEmpty()) { %>
                         <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:7px;padding:7px 10px;font-size:12px;color:#1e40af;line-height:1.4">
                             <div style="display:flex;align-items:center;gap:5px;margin-bottom:3px">
@@ -1167,10 +1167,10 @@
                         <span style="color:#94a3b8;font-size:11.5px;font-style:italic">—</span>
                         <% } %>
                     </td>
-                    <td style="font-size:12px; color:#6b7280;">
+                    <td data-label="Requested" style="font-size:12px; color:#6b7280;">
                         <%= req.getCreatedAt() != null ? req.getCreatedAt().format(dtf) : "-" %>
                     </td>
-                    <td>
+                    <td data-label="Action">
                         <form method="post"
                               action="${pageContext.request.contextPath}/student/deleteRequest"
                               style="display:inline"

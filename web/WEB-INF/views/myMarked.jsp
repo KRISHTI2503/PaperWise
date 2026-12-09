@@ -558,31 +558,31 @@
                             }
                         %>
                             <tr>
-                                <td>
+                                <td data-label="Subject">
                                     <div class="td-subject"><%= paper.getSubjectName() %></div>
                                     <% if (paper.getDescription() != null && !paper.getDescription().trim().isEmpty()) { %>
                                         <div class="td-desc"><%= paper.getDescription() %></div>
                                     <% } %>
                                 </td>
-                                <td><span class="code-pill"><%= paper.getSubjectCode() %></span></td>
-                                <td><span class="year-pill"><%= paper.getYear() %></span></td>
-                                <td><span class="exam-pill <%= examClass %>"><%= examLabel %></span></td>
-                                <td>
+                                <td data-label="Code"><span class="code-pill"><%= paper.getSubjectCode() %></span></td>
+                                <td data-label="Year"><span class="year-pill"><%= paper.getYear() %></span></td>
+                                <td data-label="Exam Type"><span class="exam-pill <%= examClass %>"><%= examLabel %></span></td>
+                                <td data-label="Useful">
                                     <% if (paper.getUsefulCount() > 0) { %>
                                         <span class="useful-num"><%= paper.getUsefulCount() %></span>
                                     <% } else { %>
                                         <span class="muted-dash">&mdash;</span>
                                     <% } %>
                                 </td>
-                                <td>
+                                <td data-label="Difficulty">
                                     <% if ("Not Rated".equalsIgnoreCase(difficulty)) { %>
                                         <span class="diff-none-text">Not Rated</span>
                                     <% } else { %>
                                         <span class="diff-badge <%= diffClass %>"><%= difficulty %></span>
                                     <% } %>
                                 </td>
-                                <td class="date-cell"><%= paper.getMarkedAt() != null ? paper.getMarkedAt() : "&mdash;" %></td>
-                                <td>
+                                <td class="date-cell" data-label="Marked On"><%= paper.getMarkedAt() != null ? paper.getMarkedAt() : "&mdash;" %></td>
+                                <td data-label="Actions">
                                     <div class="action-btns">
                                         <a class="act-btn act-view" href="${pageContext.request.contextPath}/viewFile?paperId=<%= paper.getPaperId() %>" target="_blank">
                                             <i class="fa-solid fa-eye"></i> View

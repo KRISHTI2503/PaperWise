@@ -686,7 +686,7 @@
                     data-yr="<%= paper.getYear() %>"
                     data-diff="<%= dom %>"
                     data-exam="<%= examType != null ? examType.toLowerCase() : "" %>">
-                    <td class="td-subject">
+                    <td class="td-subject" data-label="Subject">
                         <span class="ft-badge <%= ftClass %>"><%= ftLabel %></span><%= paper.getSubjectName() %>
                         <% if (paper.isPopular()) { %>
                             <span class="pop-badge"><i class="ti ti-flame" style="color:#ea580c;font-size:11px"></i> Popular</span>
@@ -695,10 +695,10 @@
                             <div style="font-size:11px;color:#64748b;margin-top:3px;font-style:italic"><<%= paper.getDescription() %></div>
                         <% } %>
                     </td>
-                    <td><span class="code-pill"><%= paper.getSubjectCode() %></span></td>
-                    <td><span class="year-pill"><%= paper.getYear() %></span></td>
-                    <td><%= paper.getChapter() != null ? paper.getChapter() : "-" %></td>
-                    <td>
+                    <td data-label="Code"><span class="code-pill"><%= paper.getSubjectCode() %></span></td>
+                    <td data-label="Year"><span class="year-pill"><%= paper.getYear() %></span></td>
+                    <td data-label="Chapter"><%= paper.getChapter() != null ? paper.getChapter() : "-" %></td>
+                    <td data-label="Exam Type">
                         <% if (examType != null && !examType.isEmpty()) {
                                String examBg = "#f1f5f9", examColor = "#475569";
                                if ("Mid Term".equalsIgnoreCase(examType))  { examBg = "#f3e8ff"; examColor = "#7e22ce"; }
@@ -711,16 +711,16 @@
                             <span style="color:#94a3b8;font-size:11px;font-style:italic">-</span>
                         <% } %>
                     </td>
-                    <td><span class="useful-num useful-count"><%= paper.getUsefulCount() %></span></td>
-                    <td>
+                    <td data-label="Useful"><span class="useful-num useful-count"><%= paper.getUsefulCount() %></span></td>
+                    <td data-label="Difficulty Votes">
                         <span style="font-size:12px;color:#16a34a;font-weight:600">Easy (<%= ec %>)</span>
                         <span style="color:#d1d5db;margin:0 4px">|</span>
                         <span style="font-size:12px;color:#d97706;font-weight:600">Med (<%= mc %>)</span>
                         <span style="color:#d1d5db;margin:0 4px">|</span>
                         <span style="font-size:12px;color:#dc2626;font-weight:600">Hard (<%= hc %>)</span>
                     </td>
-                    <td class="date-cell" style="color:#8a95a3;font-size:12px;"><%= uploadedDate %></td>
-                    <td>
+                    <td class="date-cell" data-label="Uploaded" style="color:#8a95a3;font-size:12px;"><%= uploadedDate %></td>
+                    <td data-label="Actions">
                         <div style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;margin-bottom:5px">
                             <a href="${pageContext.request.contextPath}/viewFile?paperId=<%= paper.getPaperId() %>"
                                target="_blank" class="act-btn act-view">
