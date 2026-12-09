@@ -34,28 +34,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Exam Schedule - PaperWise</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/paperwise.css">
-    <script>(function(){var t=localStorage.getItem('pw-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
-    <script src="${pageContext.request.contextPath}/js/paperwise.js" defer></script>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/admin-theme.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/tabler-icons/css/tabler-icons.min.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/fontawesome/css/all.min.css">
+    <script src="${pageContext.request.contextPath}/resources/js/theme-toggle.js"></script>
+    <script src="${pageContext.request.contextPath}/js/paperwise.js" defer></script>
     <style>
-        :root {
-            --bg-body:#f7f9fc; --bg-card:#ffffff; --bg-sidebar:#0f2744;
-            --text-primary:#0d1b2a; --text-secondary:#4f7396; --text-muted:#6b7280;
-            --border-color:#e8edf2; --border-faint:#f0f4f8;
-            --btn-bg:#f0f4f8; --input-bg:#f9fafb; --input-focus-bg:#ffffff; --input-border:#e5e7eb;
-        }
-        [data-theme="dark"] {
-            --bg-body:#0f172a; --bg-card:#1e293b; --bg-sidebar:#0a1628;
-            --text-primary:#f1f5f9; --text-secondary:#94a3b8; --text-muted:#64748b;
-            --border-color:#334155; --border-faint:#1e293b;
-            --btn-bg:#1e293b; --input-bg:#1e293b; --input-focus-bg:#0f172a; --input-border:#334155;
-        }
         *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
         body {
             font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
-            background:var(--bg-body); color:var(--text-primary);
-            min-height:100vh; display:flex; transition:background .3s;
+            min-height:100vh; display:flex;
         }
 
         /* ── SIDEBAR ── */
@@ -124,18 +112,14 @@
         .exam-subject { font-size:14px; font-weight:700; color:var(--text-primary); line-height:1.3; }
         .days-badge { flex-shrink:0; border-radius:20px; padding:4px 12px;
                       font-size:12px; font-weight:700; white-space:nowrap; }
-        .days-green  { background:#dcfce7; color:#15803d; }
-        .days-amber  { background:#fef9c3; color:#92400e; }
-        .days-red    { background:#fee2e2; color:#991b1b; }
-        [data-theme="dark"] .days-green  { background:#052e16; color:#4ade80; }
-        [data-theme="dark"] .days-amber  { background:#431407; color:#fbbf24; }
-        [data-theme="dark"] .days-red    { background:#450a0a; color:#f87171; }
+        .days-green  { background:var(--countdown-green-bg); color:var(--countdown-green-text); }
+        .days-amber  { background:var(--countdown-amber-bg); color:var(--countdown-amber-text); }
+        .days-red    { background:var(--countdown-red-bg); color:var(--countdown-red-text); }
         .exam-meta { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
         .exam-meta-item { display:flex; align-items:center; gap:5px; font-size:12px; color:var(--text-muted); }
         .exam-meta-item i { font-size:11px; }
-        .code-pill { background:#eef2ff; color:#3730a3; font-size:11px; border-radius:6px; padding:2px 8px; font-weight:600; }
-        [data-theme="dark"] .code-pill { background:#1e3a5f; color:#93c5fd; }
-        .exam-type-pill { background:#f0fdf4; color:#166534; font-size:11px; border-radius:6px; padding:2px 8px; font-weight:600; }
+        .code-pill { background:var(--badge-code-bg); color:var(--badge-code-text); font-size:11px; border-radius:6px; padding:2px 8px; font-weight:600; }
+        .exam-type-pill { background:var(--success-bg); color:var(--success-text); font-size:11px; border-radius:6px; padding:2px 8px; font-weight:600; }
 
         .empty-state { text-align:center; padding:60px 20px; color:var(--text-muted); }
         .empty-state i { font-size:40px; display:block; margin-bottom:12px; }
@@ -157,29 +141,17 @@
             font-weight: 600;
             font-family: inherit;
             cursor: pointer;
-            border: 1.5px solid #bfdbfe;
-            background: #eff6ff;
-            color: #1d4ed8;
+            border: 1.5px solid var(--calendar-btn-border);
+            background: var(--calendar-btn-bg);
+            color: var(--calendar-btn-text);
             transition: background .2s, color .2s, border-color .2s, box-shadow .2s;
             margin-top: 2px;
         }
         .gcal-btn i { font-size: 13px; margin: 0; }
         .gcal-btn:hover {
-            background: rgba(29, 78, 216, 0.08);
-            color: #1d4ed8;
-            border-color: #2563eb;
+            background: var(--calendar-btn-hover-bg);
+            border-color: var(--calendar-btn-hover-border);
             box-shadow: 0 2px 4px rgba(29, 78, 216, 0.12);
-        }
-        [data-theme="dark"] .gcal-btn {
-            background: #1e3a5f;
-            color: #93c5fd;
-            border-color: #1e40af;
-        }
-        [data-theme="dark"] .gcal-btn:hover {
-            background: rgba(37, 99, 235, 0.15);
-            color: #93c5fd;
-            border-color: #3b82f6;
-            box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
         }
 
         /* ── RESPONSIVE ── */
