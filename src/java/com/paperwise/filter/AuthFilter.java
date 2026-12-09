@@ -127,7 +127,6 @@ public class AuthFilter implements Filter {
         String path = requestURI.substring(contextPath.length());
         return path.startsWith("/student/") || path.equals("/studentDashboard")
                 || path.equals("/studentAnnouncements")
-                || path.equals("/studentExamSchedule")
-                || path.equals("/notifications");
+                || path.equals("/studentExamSchedule");
     }
 }
