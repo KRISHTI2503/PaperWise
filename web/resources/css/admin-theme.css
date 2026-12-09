@@ -158,6 +158,77 @@
     --logout-text: rgba(255, 100, 100, 0.8);
     --logout-hover-bg: rgba(255, 80, 80, 0.12);
     --logout-hover-text: #ff6b6b;
+    
+    /* ══════════ STUDENT-SPECIFIC VARIABLES ══════════ */
+    
+    /* Exam countdown badges */
+    --countdown-green-bg: #dcfce7;
+    --countdown-green-text: #15803d;
+    --countdown-amber-bg: #fef9c3;
+    --countdown-amber-text: #92400e;
+    --countdown-red-bg: #fee2e2;
+    --countdown-red-text: #991b1b;
+    
+    /* Vote button states (Easy/Medium/Hard) */
+    --vote-btn-easy-bg: #f0fdf4;
+    --vote-btn-easy-text: #166534;
+    --vote-btn-medium-bg: #fff7ed;
+    --vote-btn-medium-text: #9a3412;
+    --vote-btn-hard-bg: #fef2f2;
+    --vote-btn-hard-text: #991b1b;
+    --vote-btn-selected-outline: 2px solid currentColor;
+    
+    /* Useful mark button states */
+    --useful-marked-bg: #f1f5f9;
+    --useful-marked-text: #0f2744;
+    --useful-count-text: #0f2744;
+    
+    /* Announcement elements */
+    --ann-pinned-border: #d97706;
+    --ann-pin-badge-bg: #fef3c7;
+    --ann-pin-badge-text: #92400e;
+    --ann-pin-badge-border: #fcd34d;
+    --ann-expiry-text: #f97316;
+    
+    /* "Add to Calendar" button */
+    --calendar-btn-bg: #eff6ff;
+    --calendar-btn-text: #1d4ed8;
+    --calendar-btn-border: #bfdbfe;
+    --calendar-btn-hover-bg: rgba(29, 78, 216, 0.08);
+    --calendar-btn-hover-border: #2563eb;
+    
+    /* File type badges */
+    --ft-pdf-bg: #fee2e2;
+    --ft-pdf-text: #991b1b;
+    --ft-doc-bg: #dbeafe;
+    --ft-doc-text: #1e40af;
+    --ft-ppt-bg: #ffedd5;
+    --ft-ppt-text: #9a3412;
+    --ft-img-bg: #d1fae5;
+    --ft-img-text: #065f46;
+    --ft-vid-bg: #ede9fe;
+    --ft-vid-text: #5b21b6;
+    --ft-txt-bg: #f3f4f6;
+    --ft-txt-text: #374151;
+    --ft-other-bg: #f3f4f6;
+    --ft-other-text: #6b7280;
+    
+    /* Popular badge */
+    --popular-badge-bg: #fff7ed;
+    --popular-badge-text: #c2410c;
+    --popular-badge-border: #fed7aa;
+    
+    /* Exam type pills */
+    --exam-mid-bg: #f3e8ff;
+    --exam-mid-text: #7e22ce;
+    --exam-end-bg: #dcfce7;
+    --exam-end-text: #166534;
+    --exam-quiz-bg: #fefce8;
+    --exam-quiz-text: #854d0e;
+    --exam-session-bg: #dbeafe;
+    --exam-session-text: #1d4ed8;
+    --exam-other-bg: #f1f5f9;
+    --exam-other-text: #475569;
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -316,6 +387,77 @@
     --logout-text: rgba(255, 100, 100, 0.8);
     --logout-hover-bg: rgba(255, 80, 80, 0.12);
     --logout-hover-text: #ff6b6b;
+    
+    /* ══════════ STUDENT-SPECIFIC VARIABLES (DARK MODE) ══════════ */
+    
+    /* Exam countdown badges */
+    --countdown-green-bg: #052e16;
+    --countdown-green-text: #4ade80;
+    --countdown-amber-bg: #431407;
+    --countdown-amber-text: #fbbf24;
+    --countdown-red-bg: #450a0a;
+    --countdown-red-text: #f87171;
+    
+    /* Vote button states (Easy/Medium/Hard) */
+    --vote-btn-easy-bg: #0d3b1c;
+    --vote-btn-easy-text: #86efac;
+    --vote-btn-medium-bg: #3d2f0a;
+    --vote-btn-medium-text: #fde047;
+    --vote-btn-hard-bg: #3d0f0f;
+    --vote-btn-hard-text: #fca5a5;
+    --vote-btn-selected-outline: 2px solid currentColor;
+    
+    /* Useful mark button states */
+    --useful-marked-bg: #1e3a5f;
+    --useful-marked-text: #93c5fd;
+    --useful-count-text: #60a5fa;
+    
+    /* Announcement elements */
+    --ann-pinned-border: #fbbf24;
+    --ann-pin-badge-bg: #3d2f0a;
+    --ann-pin-badge-text: #fde047;
+    --ann-pin-badge-border: #854d0e;
+    --ann-expiry-text: #fb923c;
+    
+    /* "Add to Calendar" button */
+    --calendar-btn-bg: #1e3a5f;
+    --calendar-btn-text: #93c5fd;
+    --calendar-btn-border: #1e40af;
+    --calendar-btn-hover-bg: rgba(37, 99, 235, 0.15);
+    --calendar-btn-hover-border: #3b82f6;
+    
+    /* File type badges (slightly adjusted for dark mode) */
+    --ft-pdf-bg: #3d0f0f;
+    --ft-pdf-text: #fca5a5;
+    --ft-doc-bg: #1e3a5f;
+    --ft-doc-text: #93c5fd;
+    --ft-ppt-bg: #3d2206;
+    --ft-ppt-text: #fdba74;
+    --ft-img-bg: #0d3b1c;
+    --ft-img-text: #86efac;
+    --ft-vid-bg: #2e1a47;
+    --ft-vid-text: #d8b4fe;
+    --ft-txt-bg: #1e293b;
+    --ft-txt-text: #94a3b8;
+    --ft-other-bg: #1e293b;
+    --ft-other-text: #64748b;
+    
+    /* Popular badge */
+    --popular-badge-bg: #3d2206;
+    --popular-badge-text: #fdba74;
+    --popular-badge-border: #9a3412;
+    
+    /* Exam type pills */
+    --exam-mid-bg: #2e1a47;
+    --exam-mid-text: #d8b4fe;
+    --exam-end-bg: #0d3b1c;
+    --exam-end-text: #86efac;
+    --exam-quiz-bg: #3d2f0a;
+    --exam-quiz-text: #fde047;
+    --exam-session-bg: #1e3a5f;
+    --exam-session-text: #93c5fd;
+    --exam-other-bg: #1e293b;
+    --exam-other-text: #94a3b8;
 }
 
 /* ═══════════════════════════════════════════════════════════════
