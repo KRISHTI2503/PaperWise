@@ -34,89 +34,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Marked Papers - PaperWise</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/paperwise.css">
-        <script>
-        (function(){var t=localStorage.getItem('pw-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();
-    </script>
-<script src="${pageContext.request.contextPath}/js/paperwise.js" defer></script>
-        <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/tabler-icons/css/tabler-icons.min.css">
-<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/admin-theme.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/tabler-icons/css/tabler-icons.min.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/fontawesome/css/all.min.css">
+    <script src="${pageContext.request.contextPath}/resources/js/theme-toggle.js"></script>
+    <script src="${pageContext.request.contextPath}/js/paperwise.js" defer></script>
     <style>
-        :root {
-            --bg-body: #f7f9fc;
-            --bg-card: #ffffff;
-            --bg-sidebar: #0f2744;
-            --text-primary: #0d1b2a;
-            --text-secondary: #4f7396;
-            --text-muted: #6b7280;
-            --border-color: #e8edf2;
-            --border-faint: #f0f4f8;
-            --table-th-bg: #f8fafc;
-            --table-td-text: #1f2937;
-            --table-hover-bg: #f0f7ff;
-            --btn-bg: #f0f4f8;
-            --input-bg: #f9fafb;
-            --input-focus-bg: #ffffff;
-            --input-border: #e5e7eb;
-        }
-
-        [data-theme="dark"] {
-            --bg-body: #0f172a;
-            --bg-card: #1e293b;
-            --bg-card-hover: #263348;
-            --bg-input: #1e293b;
-            --bg-table-head: #1a2744;
-            --bg-row-hover: #1e2d44;
-            --text-primary: #f1f5f9;
-            --text-secondary: #94a3b8;
-            --text-muted: #64748b;
-            --text-heading: #e2e8f0;
-            --border-color: #334155;
-            --border-light: #1e293b;
-            --bg-sidebar: #0a1628;
-            --topbar-bg: #111827;
-            --topbar-border: #1e293b;
-            --table-th-bg: #1a2744;
-            --table-td-text: #f1f5f9;
-            --table-hover-bg: #1e2d44;
-            --btn-bg: #1e293b;
-            --input-bg: #1e293b;
-            --input-focus-bg: #0f172a;
-            --input-border: #334155;
-            --border-faint: #1e293b;
-        }
-
-        [data-theme="dark"] .badge,
-        [data-theme="dark"] .diff-badge,
-        [data-theme="dark"] .code-pill,
-        [data-theme="dark"] .exam-pill {
-            opacity: 0.9;
-        }
-
-        [data-theme="dark"] .code-pill {
-            background: #1e3a5f;
-            color: #93c5fd;
-            border-color: #1e40af;
-        }
-
-        [data-theme="dark"] .year-pill,
-        [data-theme="dark"] .exam-pill {
-            background: #1e293b;
-            color: #94a3b8;
-            border-color: #334155;
-        }
-
-        [data-theme="dark"] .subj-name,
-        [data-theme="dark"] .card-title {
-            color: #e2e8f0;
-        }
-
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-            background: var(--bg-body);
             min-height: 100vh;
             display: flex;
-            transition: background 0.3s;
         }
 
         .sb, .sidebar {
@@ -291,19 +219,19 @@
         .data-table tbody tr:last-child td { border-bottom: none; }
         .data-table tbody tr:hover td { background: var(--table-hover-bg); }
         .td-subject { font-weight: 600; color: var(--text-primary); }
-        .td-desc { font-size: 11px; color: #64748b; margin-top: 3px; font-style: italic; font-weight: 400; }
-        .code-pill { background: #dbeafe; color: #1d4ed8; font-size: 11px; border-radius: 6px; padding: 3px 8px; font-weight: 500; }
-        .year-pill { background: #1a2740; color: #fff; font-size: 11px; border-radius: 6px; padding: 3px 8px; font-weight: 500; }
+        .td-desc { font-size: 11px; color: var(--text-muted); margin-top: 3px; font-style: italic; font-weight: 400; }
+        .code-pill { background: var(--badge-code-bg); color: var(--badge-code-text); font-size: 11px; border-radius: 6px; padding: 3px 8px; font-weight: 500; }
+        .year-pill { background: var(--badge-year-bg); color: var(--badge-year-text); font-size: 11px; border-radius: 6px; padding: 3px 8px; font-weight: 500; }
         .exam-pill {
             font-size: 11px; border-radius: 20px; padding: 3px 10px;
             font-weight: 600; display: inline-flex; align-items: center;
         }
-        .exam-mid { background: #f3e8ff; color: #7e22ce; }
-        .exam-end { background: #dcfce7; color: #166534; }
-        .exam-quiz { background: #fefce8; color: #854d0e; }
-        .exam-session { background: #dbeafe; color: #1d4ed8; }
-        .exam-other { background: #f1f5f9; color: #475569; }
-        .useful-num { color: #f97316; font-weight: 700; font-size: 13.5px; }
+        .exam-mid { background: var(--exam-mid-bg); color: var(--exam-mid-text); }
+        .exam-end { background: var(--exam-end-bg); color: var(--exam-end-text); }
+        .exam-quiz { background: var(--exam-quiz-bg); color: var(--exam-quiz-text); }
+        .exam-session { background: var(--exam-session-bg); color: var(--exam-session-text); }
+        .exam-other { background: var(--exam-other-bg); color: var(--exam-other-text); }
+        .useful-num { color: var(--useful-count-text); font-weight: 700; font-size: 13.5px; }
         .muted-dash { color: #94a3b8; font-size: 12px; }
         .date-cell { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; }
 
@@ -316,11 +244,11 @@
             align-items: center;
             gap: 4px;
         }
-        .diff-easy { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
-        .diff-medium { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
-        .diff-hard { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
-        .diff-mixed { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
-        .diff-none-text { color: #94a3b8; font-size: 12px; font-style: italic; }
+        .diff-easy { background: var(--badge-diff-easy-bg); color: var(--badge-diff-easy-text); border: 1px solid var(--badge-diff-easy-bg); }
+        .diff-medium { background: var(--badge-diff-medium-bg); color: var(--badge-diff-medium-text); border: 1px solid var(--badge-diff-medium-bg); }
+        .diff-hard { background: var(--badge-diff-hard-bg); color: var(--badge-diff-hard-text); border: 1px solid var(--badge-diff-hard-bg); }
+        .diff-mixed { background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-light); }
+        .diff-none-text { color: var(--text-muted); font-size: 12px; font-style: italic; }
 
         .action-btns { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
         .act-btn {
@@ -332,9 +260,9 @@
         }
         .act-btn i { font-size: 10px; margin: 0; }
         .act-btn:hover { opacity: 0.82; }
-        .act-view { background: #dbeafe; color: #1d4ed8; border-color: #bfdbfe; }
-        .act-download { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
-        .act-unmark { background: #fff; color: #ef4444; border-color: #fecaca; }
+        .act-view { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
+        .act-download { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
+        .act-unmark { background: var(--bg-card); color: var(--danger-text); border-color: var(--danger-border); }
 
         .empty-state { text-align: center; padding: 48px 20px; color: var(--text-muted); }
         .empty-state i { font-size: 36px; margin: 0 0 10px; display: block; color: #e2e8f0; }
