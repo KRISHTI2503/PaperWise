@@ -30,28 +30,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Announcements - PaperWise</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/paperwise.css">
-    <script>(function(){var t=localStorage.getItem('pw-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
-    <script src="${pageContext.request.contextPath}/js/paperwise.js" defer></script>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/admin-theme.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/tabler-icons/css/tabler-icons.min.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/fontawesome/css/all.min.css">
+    <script src="${pageContext.request.contextPath}/resources/js/theme-toggle.js"></script>
+    <script src="${pageContext.request.contextPath}/js/paperwise.js" defer></script>
     <style>
-        :root {
-            --bg-body: #f7f9fc; --bg-card: #ffffff; --bg-sidebar: #0f2744;
-            --text-primary: #0d1b2a; --text-secondary: #4f7396; --text-muted: #6b7280;
-            --border-color: #e8edf2; --border-faint: #f0f4f8;
-            --btn-bg: #f0f4f8; --input-bg: #f9fafb; --input-focus-bg: #ffffff; --input-border: #e5e7eb;
-        }
-        [data-theme="dark"] {
-            --bg-body: #0f172a; --bg-card: #1e293b; --bg-sidebar: #0a1628;
-            --text-primary: #f1f5f9; --text-secondary: #94a3b8; --text-muted: #64748b;
-            --border-color: #334155; --border-faint: #1e293b;
-            --btn-bg: #1e293b; --input-bg: #1e293b; --input-focus-bg: #0f172a; --input-border: #334155;
-        }
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-            background: var(--bg-body); color: var(--text-primary);
-            min-height: 100vh; display: flex; transition: background 0.3s;
+            min-height: 100vh; display: flex;
         }
         /* ── SIDEBAR (identical to student-dashboard) ── */
         .sb, .sidebar {
@@ -109,22 +97,21 @@
             background: var(--bg-card); border: 1px solid var(--border-color);
             border-radius: 12px; padding: 16px 18px; margin-bottom: 12px;
             display: flex; align-items: flex-start; gap: 14px;
-            box-shadow: 0 1px 4px rgba(15,39,68,0.06);
+            box-shadow: var(--shadow-sm);
             transition: background 0.2s, border-color 0.2s;
         }
-        .ann-card.pinned { border-left: 4px solid #d97706; }
-        [data-theme="dark"] .ann-card.pinned { border-left-color: #fbbf24; }
+        .ann-card.pinned { border-left: 4px solid var(--ann-pinned-border); }
         .ann-content { flex: 1; min-width: 0; }
         .ann-header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
         .ann-title { font-size: 14px; font-weight: 700; color: var(--text-primary); }
-        .pin-badge { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+        .pin-badge { background: var(--ann-pin-badge-bg); color: var(--ann-pin-badge-text); border: 1px solid var(--ann-pin-badge-border);
                      font-size: 10px; font-weight: 700; border-radius: 20px;
                      padding: 2px 8px; display: inline-flex; align-items: center; gap: 3px; }
         .ann-body { font-size: 13px; color: var(--text-secondary); line-height: 1.55; }
         .ann-meta { font-size: 11px; color: var(--text-muted); margin-top: 7px;
                     display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
         .ann-meta i { font-size: 10px; margin-right: 2px; }
-        .ann-expiry { color: #f97316; }
+        .ann-expiry { color: var(--ann-expiry-text); }
         .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
         .empty-state i { font-size: 40px; display: block; margin-bottom: 12px; }
         .empty-state p { font-size: 13.5px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
