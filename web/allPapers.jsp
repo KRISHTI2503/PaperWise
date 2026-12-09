@@ -721,26 +721,26 @@
                     data-yr="<%= paper.getYear() %>"
                     data-exam="<%= paper.getExamType() != null ? paper.getExamType().toLowerCase() : "" %>"
                     data-examtype="<%= paper.getExamType() != null ? paper.getExamType().toLowerCase() : "" %>">
-                    <td class="td-subject">
+                    <td class="td-subject" data-label="Subject">
                         <%= paper.getSubjectName() %>
                         <% if (paper.getDescription() != null && !paper.getDescription().isEmpty()) { %>
                             <div style="font-size:11px;color:#64748b;margin-top:3px;font-style:italic"><%= paper.getDescription() %></div>
                         <% } %>
                     </td>
-                    <td><span class="code-pill"><%= paper.getSubjectCode() %></span></td>
-                    <td><span class="year-pill"><%= paper.getYear() %></span></td>
-                    <td><%= paper.getChapter() != null && !paper.getChapter().isEmpty() ? paper.getChapter() : "<span class=\"muted\">-</span>" %></td>
-                    <td>
+                    <td data-label="Code"><span class="code-pill"><%= paper.getSubjectCode() %></span></td>
+                    <td data-label="Year"><span class="year-pill"><%= paper.getYear() %></span></td>
+                    <td data-label="Chapter"><%= paper.getChapter() != null && !paper.getChapter().isEmpty() ? paper.getChapter() : "<span class=\"muted\">-</span>" %></td>
+                    <td data-label="Exam Type">
                         <% if (paper.getExamType() != null && !paper.getExamType().isEmpty()) { %>
                             <span class="exam-pill"><%= paper.getExamType() %></span>
                         <% } else { %>
                             <span class="muted">-</span>
                         <% } %>
                     </td>
-                    <td><%= paper.getUploaderUsername() != null ? paper.getUploaderUsername() : "Unknown" %></td>
+                    <td data-label="Uploaded By"><%= paper.getUploaderUsername() != null ? paper.getUploaderUsername() : "Unknown" %></td>
 
                     <!-- Useful count -->
-                    <td>
+                    <td data-label="Useful">
                         <% if (paper.getUsefulCount() > 0) { %>
                             <div class="useful-cell">
                                 <i class="ti ti-thumb-up"></i>
@@ -752,7 +752,7 @@
                     </td>
 
                     <!-- Difficulty votes -->
-                    <td>
+                    <td data-label="Difficulty Votes">
                         <% if (total == 0) { %>
                             <span class="no-votes">No votes yet</span>
                         <% } else { %>
@@ -765,7 +765,7 @@
                     </td>
 
                     <!-- Actions -->
-                    <td>
+                    <td data-label="Actions">
                         <div class="action-btns">
                             <a href="${pageContext.request.contextPath}/viewFile?paperId=<%= paper.getPaperId() %>"
                                target="_blank" class="act-btn act-view">

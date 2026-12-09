@@ -681,8 +681,8 @@
                 %>
                 <tr data-username="<%= uname.toLowerCase() %>"
                     data-email="<%= emailVal.toLowerCase() %>">
-                    <td class="td-num"><%= rowNum %></td>
-                    <td>
+                    <td class="td-num" data-label="#"><%= rowNum %></td>
+                    <td data-label="Student">
                         <div class="student-cell">
                             <div class="stu-avatar" style="background:<%= avatarColor %>;">
                                 <%= avatarText %>
@@ -693,8 +693,8 @@
                             </div>
                         </div>
                     </td>
-                    <td class="td-date"><%= joinedStr %></td>
-                    <td>
+                    <td class="td-date" data-label="Joined"><%= joinedStr %></td>
+                    <td data-label="Useful Marks">
                         <% if (student.getUsefulMarksGiven() > 0) { %>
                             <div class="count-cell">
                                 <i class="ti ti-thumb-up" style="color:#f97316;"></i>
@@ -704,7 +704,7 @@
                             <span class="muted">0</span>
                         <% } %>
                     </td>
-                    <td>
+                    <td data-label="Requests Made">
                         <% if (student.getRequestsMade() > 0) { %>
                             <div class="count-cell">
                                 <i class="ti ti-send" style="color:#a855f7;"></i>

@@ -777,21 +777,21 @@
                 <tr data-status="<%= st %>" data-yr="<%= req.getYear() %>">
 
                     <%-- Subject --%>
-                    <td>
+                    <td data-label="Subject">
                         <div class="subj-name"><%= req.getSubjectName() %></div>
                         <span class="subj-code"><%= req.getSubjectCode() %></span>
                     </td>
 
                     <%-- Year --%>
-                    <td><%= req.getYear() %></td>
+                    <td data-label="Year"><%= req.getYear() %></td>
 
                     <%-- Description --%>
-                    <td>
+                    <td data-label="Description">
                         <div class="desc-cell" title="<%= desc %>"><%= desc.isEmpty() ? "—" : desc %></div>
                     </td>
 
                     <%-- Requested By --%>
-                    <td>
+                    <td data-label="Requested By">
                         <div class="req-cell">
                             <div class="req-avatar"><%= reqInitials %></div>
                             <span class="req-name"><%= reqUsername %></span>
@@ -799,12 +799,12 @@
                     </td>
 
                     <%-- Requested At --%>
-                    <td>
+                    <td data-label="Date">
                         <span class="date-cell"><%= requestedAt %></span>
                     </td>
 
                     <%-- Status --%>
-                    <td>
+                    <td data-label="Status">
                         <span class="status-badge <%= badgeClass %>">
                             <i class="<%= statusIcon %>"></i>
                             <%= statusLabel %>
@@ -812,7 +812,7 @@
                     </td>
 
                     <%-- Action --%>
-                    <td>
+                    <td data-label="Actions">
                         <div class="action-cell">
                             <% if ("pending".equals(st)) {
                                 String uploadHref = request.getContextPath() + "/uploadPaper"
