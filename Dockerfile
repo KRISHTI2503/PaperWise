@@ -14,6 +14,12 @@ RUN mkdir -p /jdbc && \
     https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.10/postgresql-42.7.10.jar && \
     echo "PostgreSQL driver downloaded: $(ls -lh /jdbc/postgresql-42.7.10.jar)"
 
+# Download jBCrypt library from Maven Central (pinned version)
+RUN mkdir -p /jbcrypt && \
+    curl -fsSL -o /jbcrypt/jbcrypt-0.4.jar \
+    https://repo1.maven.org/maven2/org/mindrot/jbcrypt/0.4/jbcrypt-0.4.jar && \
+    echo "jBCrypt downloaded: $(ls -lh /jbcrypt/jbcrypt-0.4.jar)"
+
 # Copy project files
 WORKDIR /build
 COPY . .
@@ -24,12 +30,14 @@ RUN mkdir -p /war/WEB-INF/classes /war/WEB-INF/lib
 # Copy web resources (JSPs, HTML, CSS, JS, etc.)
 RUN cp -r web/* /war/
 
-# Build classpath for compilation (Tomcat APIs + PostgreSQL driver)
+# Build classpath for compilation (Tomcat APIs + PostgreSQL driver + jBCrypt)
 RUN TOMCAT_CP=$(find /tomcat-lib -name 'servlet-api.jar' -o -name 'jsp-api.jar' -o -name 'el-api.jar' -o -name 'annotations-api.jar' -o -name 'websocket-api.jar' | tr '\n' ':') && \
     JDBC_CP="/jdbc/postgresql-42.7.10.jar" && \
+    JBCRYPT_CP="/jbcrypt/jbcrypt-0.4.jar" && \
     echo "Tomcat classpath: $TOMCAT_CP" && \
     echo "JDBC classpath: $JDBC_CP" && \
-    FULL_CP="${TOMCAT_CP}${JDBC_CP}" && \
+    echo "jBCrypt classpath: $JBCRYPT_CP" && \
+    FULL_CP="${TOMCAT_CP}${JDBC_CP}:${JBCRYPT_CP}" && \
     echo "Full compile classpath: $FULL_CP" && \
     # Compile all Java files
     find src/java -name '*.java' > sources.txt && \
@@ -43,6 +51,9 @@ RUN TOMCAT_CP=$(find /tomcat-lib -name 'servlet-api.jar' -o -name 'jsp-api.jar' 
     echo "=== Compilation complete ===" && \
     # Copy any non-Java resources from src/java (properties files, etc.)
     find src/java -type f ! -name '*.java' ! -name '*.class' -exec cp --parents {} /war/WEB-INF/classes/ \; 2>/dev/null || true && \
+    # Copy jBCrypt JAR to WEB-INF/lib
+    cp /jbcrypt/jbcrypt-0.4.jar /war/WEB-INF/lib/ && \
+    echo "=== jBCrypt copied to WEB-INF/lib ===" && \
     # Count compiled classes
     CLASS_COUNT=$(find /war/WEB-INF/classes -name '*.class' | wc -l) && \
     echo "=== Compiled $CLASS_COUNT class files ===" && \
@@ -51,7 +62,7 @@ RUN TOMCAT_CP=$(find /tomcat-lib -name 'servlet-api.jar' -o -name 'jsp-api.jar' 
     echo "=== WAR file created ===" && \
     # Verify WAR contents
     echo "=== Verifying WAR contents ===" && \
-    jar tf /ROOT.war | grep -E "(WEB-INF/classes/com/paperwise|META-INF/context.xml)" > /verify.txt && \
+    jar tf /ROOT.war | grep -E "(WEB-INF/classes/com/paperwise|META-INF/context.xml|WEB-INF/lib/jbcrypt)" > /verify.txt && \
     # Check that compiled classes exist
     if ! grep -q "WEB-INF/classes/com/paperwise" /verify.txt; then \
         echo "ERROR: No compiled classes found in WAR!" && \
@@ -62,8 +73,14 @@ RUN TOMCAT_CP=$(find /tomcat-lib -name 'servlet-api.jar' -o -name 'jsp-api.jar' 
         echo "ERROR: context.xml missing from WAR!" && \
         exit 1; \
     fi && \
+    # Check that jBCrypt JAR exists in WAR
+    if ! grep -q "WEB-INF/lib/jbcrypt-0.4.jar" /verify.txt; then \
+        echo "ERROR: jBCrypt JAR missing from WAR!" && \
+        exit 1; \
+    fi && \
     echo "=== WAR verification complete ===" && \
-    echo "Compiled classes: $(grep 'WEB-INF/classes/com/paperwise.*\.class$' /verify.txt | wc -l)"
+    echo "Compiled classes: $(grep 'WEB-INF/classes/com/paperwise.*\.class$' /verify.txt | wc -l)" && \
+    echo "jBCrypt JAR verified in WAR"
 
 # Stage 3: Runtime with Tomcat
 FROM tomcat:10.1-jre17

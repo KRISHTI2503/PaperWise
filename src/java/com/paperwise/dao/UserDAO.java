@@ -232,19 +232,62 @@ public class UserDAO {
         }
 
         try (Connection connection = getDataSource().getConnection();
-             PreparedStatement statement = connection.prepareStatement(SQL_VALIDATE_LOGIN)) {
+             PreparedStatement statement = connection.prepareStatement(SQL_FIND_BY_USERNAME)) {
 
             statement.setString(1, username);
-            statement.setString(2, password);
 
             try (ResultSet resultSet = statement.executeQuery()) {
-                return resultSet.next();
+                if (!resultSet.next()) {
+                    // User not found - return false without indicating why
+                    return false;
+                }
+
+                String storedPassword = resultSet.getString("password");
+                int userId = resultSet.getInt("user_id");
+
+                // Verify password using PasswordUtil (handles both hashed and plain-text)
+                boolean isValid = com.paperwise.util.PasswordUtil.verify(password, storedPassword);
+
+                if (isValid && !com.paperwise.util.PasswordUtil.isHashed(storedPassword)) {
+                    // Password matched but it's plain-text - upgrade to BCrypt hash
+                    // This is the transitional migration: on successful login, re-hash the password
+                    try {
+                        String hashedPassword = com.paperwise.util.PasswordUtil.hash(password);
+                        upgradePasswordHash(connection, userId, hashedPassword);
+                        LOGGER.log(Level.INFO, "Password upgraded to BCrypt for user ID: {0}", userId);
+                    } catch (Exception e) {
+                        // Log the error but don't block the login
+                        LOGGER.log(Level.WARNING, 
+                                "Failed to upgrade password hash for user ID: " + userId, e);
+                    }
+                }
+
+                return isValid;
             }
 
         } catch (SQLException e) {
             LOGGER.log(Level.SEVERE,
-                    "Database error during login validation for username: " + username, e);
+                    "Database error during login validation", e);
             throw new DAOException("Failed to validate login credentials.", e);
+        }
+    }
+
+    /**
+     * Upgrade a plain-text password to BCrypt hash.
+     * Called during transitional migration when a user logs in with valid plain-text password.
+     * 
+     * @param connection Active database connection
+     * @param userId User ID to update
+     * @param hashedPassword BCrypt-hashed password
+     * @throws SQLException if update fails
+     */
+    private void upgradePasswordHash(Connection connection, int userId, String hashedPassword) 
+            throws SQLException {
+        String sql = "UPDATE users SET password = ? WHERE user_id = ?";
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, hashedPassword);
+            statement.setInt(2, userId);
+            statement.executeUpdate();
         }
     }
 

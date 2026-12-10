@@ -2,6 +2,7 @@ package com.paperwise.servlet;
 
 import com.paperwise.dao.UserDAO;
 import com.paperwise.model.User;
+import com.paperwise.util.PasswordUtil;
 
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
@@ -107,7 +108,8 @@ public class RegisterServlet extends HttpServlet {
             User newUser = new User();
             newUser.setUsername(username);
             newUser.setEmail(email);
-            newUser.setPassword(password);
+            // Hash the password before storing
+            newUser.setPassword(PasswordUtil.hash(password));
             newUser.setRole(DEFAULT_ROLE);
 
             boolean success = userDAO.registerUser(newUser);
@@ -155,6 +157,10 @@ public class RegisterServlet extends HttpServlet {
 
         if (password.length() < MIN_PASSWORD_LENGTH) {
             return "Password must be at least " + MIN_PASSWORD_LENGTH + " characters long.";
+        }
+
+        if (password.length() > PasswordUtil.MAX_PASSWORD_LENGTH) {
+            return "Password must not exceed " + PasswordUtil.MAX_PASSWORD_LENGTH + " characters.";
         }
 
         if (!hasUpperCase(password)) {

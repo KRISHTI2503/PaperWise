@@ -58,84 +58,65 @@ public class LoginServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        System.out.println("=== LoginServlet doPost START ===");
-        
         String username = sanitise(request.getParameter("username"));
-        String password = request.getParameter("password");  // Don't trim password - must match registration behavior
+        String password = request.getParameter("password");  // Don't trim password
         
         // Validate parameters - handle null password
         if (password == null) {
             password = "";
         }
-        
-        System.out.println("Received username: " + username);
-        System.out.println("Password received: " + (password != null && !password.isEmpty() ? "YES" : "NO"));
 
         if (username.isEmpty() || password.isEmpty()) {
-            System.out.println("ERROR: Username or password is empty");
             forwardWithError(request, response, "Username and password are required.");
             return;
         }
 
         try {
-            System.out.println("Calling userDAO.validateLogin()...");
             boolean isValid = userDAO.validateLogin(username, password);
-            System.out.println("Login validation result: " + isValid);
 
             if (!isValid) {
-                System.out.println("ERROR: Invalid credentials");
+                // Generic error message - don't indicate whether user exists
                 forwardWithError(request, response, "Invalid username or password. Please try again.");
                 return;
             }
 
-            System.out.println("Calling userDAO.getUserByUsername()...");
             User user = userDAO.getUserByUsername(username);
-            System.out.println("User object retrieved: " + (user != null ? "YES" : "NULL"));
 
             if (user == null) {
-                System.out.println("ERROR: User is null after validation succeeded");
+                // This should not happen if validateLogin returned true
                 LOGGER.log(Level.WARNING,
-                        "Login validated for username ''{0}'' but no User record found.", username);
+                        "Login validated but no User record found.");
                 forwardWithError(request, response,
-                        "An unexpected error occurred. Please contact support.");
+                        "Invalid username or password. Please try again.");
                 return;
             }
 
-            System.out.println("User details - ID: " + user.getUserId() + ", Role: " + user.getRole());
-
+            // Prevent session fixation by changing session ID after successful authentication
             HttpSession session = request.getSession(false);
             if (session != null) {
-                System.out.println("Invalidating existing session");
                 session.invalidate();
             }
             session = request.getSession(true);
+            
+            // Change session ID to prevent session fixation attacks
+            request.changeSessionId();
+            
             session.setAttribute(ATTR_USER, user);
             session.setMaxInactiveInterval(30 * 60);
-            System.out.println("New session created with ID: " + session.getId());
 
             LOGGER.log(Level.INFO,
-                    "User ''{0}'' authenticated successfully with role ''{1}''.",
-                    new Object[]{user.getUsername(), user.getRole()});
+                    "User authenticated successfully with role ''{0}''.",
+                    user.getRole());
 
             String redirectPath = resolveRedirectPath(request, user.getRole());
-            System.out.println("Redirect path: " + redirectPath);
-            System.out.println("=== LoginServlet doPost END - SUCCESS ===");
             response.sendRedirect(redirectPath);
 
         } catch (UserDAO.DAOException e) {
-            System.out.println("ERROR: DAO Exception caught");
-            System.out.println("Exception type: " + e.getClass().getName());
-            System.out.println("Exception message: " + e.getMessage());
-            e.printStackTrace();
-            LOGGER.log(Level.SEVERE,
-                    "DAO error during login attempt for username: " + username, e);
+            LOGGER.log(Level.SEVERE, "DAO error during login attempt", e);
             forwardWithError(request, response,
                     "A server error occurred. Please try again later.");
         } catch (Exception e) {
-            System.out.println("ERROR: Unexpected exception");
-            System.out.println("Exception type: " + e.getClass().getName());
-            System.out.println("Exception message: " + e.getMessage());
-            e.printStackTrace();
+            LOGGER.log(Level.SEVERE, "Unexpected error during login", e);
             forwardWithError(request, response,
                     "A server error occurred. Please try again later.");
         }
